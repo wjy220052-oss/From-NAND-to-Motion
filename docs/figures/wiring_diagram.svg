@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1450" width="1920" height="1450"><defs><marker id="a7a4fc9" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a4fc9"/></marker></defs>
+<title>From NAND to Motion: hardware wiring</title><desc>Connections between the purchased modules of the robot</desc>
+<rect width="1920" height="1450" fill="#ffffff"/>
+<text x="60" y="72" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="44" font-weight="600" fill="#191919" text-anchor="start" >Hardware wiring</text>
+<text x="60" y="108" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="22" font-weight="400" fill="#5d6673" text-anchor="start" >Connections between the purchased modules, as built. Not a schematic of a circuit board of our own.</text>
+<rect x="1130" y="47" width="30" height="7" rx="2" fill="#c62f3b"/>
+<text x="1170" y="58" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#191919" text-anchor="start" >Supply +</text>
+<rect x="1320" y="47" width="30" height="7" rx="2" fill="#2b2f36"/>
+<text x="1360" y="58" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#191919" text-anchor="start" >Ground</text>
+<rect x="1510" y="47" width="30" height="7" rx="2" fill="#7a4fc9"/>
+<text x="1550" y="58" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#191919" text-anchor="start" >UART, 3.3 V</text>
+<rect x="1700" y="47" width="30" height="7" rx="2" fill="#257de0"/>
+<text x="1740" y="58" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#191919" text-anchor="start" >I²C display, 3.3 V</text>
+<rect x="1130" y="83" width="30" height="7" rx="2" fill="#00875f"/>
+<text x="1170" y="94" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#191919" text-anchor="start" >I²C gyro, 3.3 V</text>
+<rect x="1320" y="83" width="30" height="7" rx="2" fill="#b86e00"/>
+<text x="1360" y="94" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#191919" text-anchor="start" >GPIO relay signal</text>
+<rect x="1510" y="83" width="30" height="7" rx="2" fill="#d9561a"/>
+<text x="1550" y="94" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#191919" text-anchor="start" >Motor lines</text>
+<rect x="60" y="330" width="470" height="560" rx="14" fill="#f6f8fa" stroke="#257de0" stroke-width="2.5"/>
+<text x="82" y="368" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="25" font-weight="600" fill="#191919" text-anchor="start" >EGo1 FPGA board</text>
+<text x="82" y="394" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >XC7A35T, header J5, all signals 3.3 V</text>
+<rect x="800" y="330" width="470" height="860" rx="14" fill="#f6f8fa" stroke="#d9561a" stroke-width="2.5"/>
+<text x="822" y="368" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="25" font-weight="600" fill="#191919" text-anchor="start" >Romeo mini, ESP32-C3</text>
+<text x="822" y="394" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >DFRobot DFR1063, motor driver on board</text>
+<rect x="1510" y="330" width="350" height="270" rx="14" fill="#f6f8fa" stroke="#00875f" stroke-width="2.5"/>
+<text x="1532" y="368" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="25" font-weight="600" fill="#191919" text-anchor="start" >BMI160 gyro</text>
+<text x="1532" y="394" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >DFRobot Gravity, SEN0250</text>
+<rect x="1510" y="660" width="350" height="250" rx="14" fill="#f6f8fa" stroke="#b86e00" stroke-width="2.5"/>
+<text x="1532" y="698" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="25" font-weight="600" fill="#191919" text-anchor="start" >Relay module</text>
+<text x="1532" y="724" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >one channel, signal active high</text>
+<rect x="60" y="980" width="470" height="250" rx="14" fill="#f6f8fa" stroke="#257de0" stroke-width="2.5"/>
+<text x="82" y="1018" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="25" font-weight="600" fill="#191919" text-anchor="start" >OLED display</text>
+<text x="82" y="1044" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >0.96 in, SSD1312, I²C address 0x3C</text>
+<rect x="60" y="150" width="470" height="120" rx="14" fill="#f6f8fa" stroke="#c62f3b" stroke-width="2.5"/>
+<text x="82" y="188" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="25" font-weight="600" fill="#191919" text-anchor="start" >Power bank</text>
+<text x="82" y="214" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >USB-C cable to the EGo1 (connector J6)</text>
+<rect x="800" y="150" width="470" height="120" rx="14" fill="#f6f8fa" stroke="#c62f3b" stroke-width="2.5"/>
+<text x="822" y="188" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="25" font-weight="600" fill="#191919" text-anchor="start" >Battery holder with switch</text>
+<text x="822" y="214" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >4 x AA in series</text>
+<rect x="1510" y="1010" width="160" height="150" rx="14" fill="#f6f8fa" stroke="#d9561a" stroke-width="2.5"/>
+<text x="1590" y="1112" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="600" fill="#191919" text-anchor="middle" >Left motor</text>
+<text x="1590" y="1136" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="600" fill="#191919" text-anchor="middle" >M2</text>
+<rect x="1700" y="1010" width="160" height="150" rx="14" fill="#f6f8fa" stroke="#d9561a" stroke-width="2.5"/>
+<text x="1780" y="1112" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="600" fill="#191919" text-anchor="middle" >Right motor</text>
+<text x="1780" y="1136" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="600" fill="#191919" text-anchor="middle" >M1</text>
+<path d="M295 270 L295 330" fill="none" stroke="#c62f3b" stroke-width="4" stroke-linejoin="round"/>
+<rect x="249.5" y="293" width="91.0" height="22" fill="#ffffff"/>
+<text x="295.0" y="308" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="15" font-weight="600" fill="#c62f3b" text-anchor="middle" >5 V, USB-C</text>
+<path d="M960 270 L960 330" fill="none" stroke="#c62f3b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1110 270 L1110 330" fill="none" stroke="#2b2f36" stroke-width="4" stroke-linejoin="round"/>
+<rect x="934.75" y="293" width="50.5" height="22" fill="#ffffff"/>
+<text x="960.0" y="308" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="15" font-weight="600" fill="#c62f3b" text-anchor="middle" >VIN +</text>
+<rect x="1084.75" y="293" width="50.5" height="22" fill="#ffffff"/>
+<text x="1110.0" y="308" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="15" font-weight="600" fill="#2b2f36" text-anchor="middle" >VIN −</text>
+<circle cx="1238" cy="178" r="13" fill="#c62f3b"/>
+<text x="1238" y="184" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="600" fill="#fff" text-anchor="middle" >1</text>
+<circle cx="498" cy="178" r="13" fill="#c62f3b"/>
+<text x="498" y="184" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="600" fill="#fff" text-anchor="middle" >2</text>
+<circle cx="530" cy="440" r="7" fill="#ffffff" stroke="#7a4fc9" stroke-width="3"/>
+<text x="512" y="438" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >J5-15</text>
+<text x="512" y="457" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6673" text-anchor="end" >FPGA pin B11, transmit</text>
+<circle cx="530" cy="500" r="7" fill="#ffffff" stroke="#7a4fc9" stroke-width="3"/>
+<text x="512" y="498" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >J5-16</text>
+<text x="512" y="517" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6673" text-anchor="end" >FPGA pin A11, receive</text>
+<circle cx="530" cy="560" r="7" fill="#ffffff" stroke="#2b2f36" stroke-width="3"/>
+<text x="512" y="558" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >J5-33</text>
+<text x="512" y="577" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6673" text-anchor="end" >ground</text>
+<circle cx="530" cy="660" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3"/>
+<text x="512" y="658" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >J5-17</text>
+<text x="512" y="677" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6673" text-anchor="end" >FPGA pin E15, SCL</text>
+<circle cx="530" cy="710" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3"/>
+<text x="512" y="708" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >J5-18</text>
+<text x="512" y="727" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6673" text-anchor="end" >FPGA pin E16, SDA</text>
+<circle cx="530" cy="760" r="7" fill="#ffffff" stroke="#2b2f36" stroke-width="3"/>
+<text x="512" y="758" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >J5-34</text>
+<text x="512" y="777" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6673" text-anchor="end" >ground</text>
+<circle cx="530" cy="810" r="7" fill="#ffffff" stroke="#c62f3b" stroke-width="3"/>
+<text x="512" y="808" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >J5-36</text>
+<text x="512" y="827" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6673" text-anchor="end" >3.3 V output</text>
+<circle cx="800" cy="440" r="7" fill="#ffffff" stroke="#7a4fc9" stroke-width="3"/>
+<text x="818" y="438" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="start" >GPIO20</text>
+<text x="818" y="457" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6673" text-anchor="start" >UART receive</text>
+<circle cx="800" cy="500" r="7" fill="#ffffff" stroke="#7a4fc9" stroke-width="3"/>
+<text x="818" y="498" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="start" >GPIO21</text>
+<text x="818" y="517" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6673" text-anchor="start" >UART transmit</text>
+<circle cx="800" cy="560" r="7" fill="#ffffff" stroke="#2b2f36" stroke-width="3"/>
+<text x="818" y="566" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="start" >GND</text>
+<path d="M538 440 L790 440" fill="none" stroke="#7a4fc9" stroke-width="4" stroke-linejoin="round" marker-end="url(#a7a4fc9)"/>
+<path d="M790 500 L538 500" fill="none" stroke="#7a4fc9" stroke-width="4" stroke-linejoin="round" marker-end="url(#a7a4fc9)"/>
+<path d="M537 560 L793 560" fill="none" stroke="#2b2f36" stroke-width="4" stroke-linejoin="round"/>
+<rect x="619.5" y="431" width="91.0" height="22" fill="#ffffff"/>
+<text x="665.0" y="446" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="15" font-weight="600" fill="#7a4fc9" text-anchor="middle" > commands </text>
+<rect x="623.55" y="491" width="82.9" height="22" fill="#ffffff"/>
+<text x="665.0" y="506" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="15" font-weight="600" fill="#7a4fc9" text-anchor="middle" >telemetry</text>
+<rect x="599.25" y="551" width="131.5" height="22" fill="#ffffff"/>
+<text x="665.0" y="566" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="15" font-weight="600" fill="#2b2f36" text-anchor="middle" > common ground </text>
+<circle cx="530" cy="1080" r="7" fill="#ffffff" stroke="#2b2f36" stroke-width="3"/>
+<text x="512" y="1086" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >GND</text>
+<circle cx="530" cy="1120" r="7" fill="#ffffff" stroke="#c62f3b" stroke-width="3"/>
+<text x="512" y="1126" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >VCC</text>
+<circle cx="530" cy="1160" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3"/>
+<text x="512" y="1166" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >SCL</text>
+<circle cx="530" cy="1200" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3"/>
+<text x="512" y="1206" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >SDA</text>
+<path d="M537 660 L590 660 L590 1160 L537 1160" fill="none" stroke="#257de0" stroke-width="4" stroke-linejoin="round"/>
+<path d="M537 710 L581 710 A9 9 0 0 1 599 710 L620 710 L620 1200 L537 1200" fill="none" stroke="#257de0" stroke-width="4" stroke-linejoin="round"/>
+<path d="M537 760 L581 760 A9 9 0 0 1 599 760 L611 760 A9 9 0 0 1 629 760 L650 760 L650 1080 L629 1080 A9 9 0 0 0 611 1080 L599 1080 A9 9 0 0 0 581 1080 L537 1080" fill="none" stroke="#2b2f36" stroke-width="4" stroke-linejoin="round"/>
+<path d="M537 810 L581 810 A9 9 0 0 1 599 810 L611 810 A9 9 0 0 1 629 810 L641 810 A9 9 0 0 1 659 810 L680 810 L680 1120 L629 1120 A9 9 0 0 0 611 1120 L599 1120 A9 9 0 0 0 581 1120 L537 1120" fill="none" stroke="#c62f3b" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1510" cy="430" r="7" fill="#ffffff" stroke="#c62f3b" stroke-width="3"/>
+<text x="1528" y="436" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="start" >+   3.3 V</text>
+<circle cx="1270" cy="430" r="7" fill="#ffffff" stroke="#c62f3b" stroke-width="3"/>
+<text x="1252" y="436" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >3V3 at port 5</text>
+<path d="M1277 430 L1503 430" fill="none" stroke="#c62f3b" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1510" cy="470" r="7" fill="#ffffff" stroke="#2b2f36" stroke-width="3"/>
+<text x="1528" y="476" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="start" >−   ground</text>
+<circle cx="1270" cy="470" r="7" fill="#ffffff" stroke="#2b2f36" stroke-width="3"/>
+<text x="1252" y="476" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >GND at port 5</text>
+<path d="M1277 470 L1503 470" fill="none" stroke="#2b2f36" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1510" cy="510" r="7" fill="#ffffff" stroke="#00875f" stroke-width="3"/>
+<text x="1528" y="516" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="start" >D   SDA</text>
+<circle cx="1270" cy="510" r="7" fill="#ffffff" stroke="#00875f" stroke-width="3"/>
+<text x="1252" y="516" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >GPIO5</text>
+<path d="M1277 510 L1503 510" fill="none" stroke="#00875f" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1510" cy="550" r="7" fill="#ffffff" stroke="#00875f" stroke-width="3"/>
+<text x="1528" y="556" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="start" >C   SCL</text>
+<circle cx="1270" cy="550" r="7" fill="#ffffff" stroke="#00875f" stroke-width="3"/>
+<text x="1252" y="556" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >GPIO6</text>
+<path d="M1277 550 L1503 550" fill="none" stroke="#00875f" stroke-width="4" stroke-linejoin="round"/>
+<rect x="1316.15" y="387" width="147.70000000000002" height="22" fill="#ffffff"/>
+<text x="1390.0" y="402" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="15" font-weight="600" fill="#00875f" text-anchor="middle" >I²C, address 0x69</text>
+<circle cx="1510" cy="750" r="7" fill="#ffffff" stroke="#b86e00" stroke-width="3"/>
+<text x="1528" y="756" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="start" >S   signal</text>
+<circle cx="1270" cy="750" r="7" fill="#ffffff" stroke="#b86e00" stroke-width="3"/>
+<text x="1252" y="748" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >GPIO7</text>
+<text x="1252" y="767" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6673" text-anchor="end" >high = closed</text>
+<path d="M1277 750 L1503 750" fill="none" stroke="#b86e00" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1510" cy="795" r="7" fill="#ffffff" stroke="#c62f3b" stroke-width="3"/>
+<text x="1528" y="801" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="start" >+   5 V</text>
+<circle cx="1270" cy="795" r="7" fill="#ffffff" stroke="#c62f3b" stroke-width="3"/>
+<text x="1252" y="793" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >VCC at port 7</text>
+<text x="1252" y="812" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6673" text-anchor="end" >5 V, see note</text>
+<path d="M1277 795 L1503 795" fill="none" stroke="#c62f3b" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1510" cy="840" r="7" fill="#ffffff" stroke="#2b2f36" stroke-width="3"/>
+<text x="1528" y="846" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="start" >−   ground</text>
+<circle cx="1270" cy="840" r="7" fill="#ffffff" stroke="#2b2f36" stroke-width="3"/>
+<text x="1252" y="846" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >GND at port 7</text>
+<path d="M1277 840 L1503 840" fill="none" stroke="#2b2f36" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1390" cy="818" r="13" fill="#c62f3b"/>
+<text x="1390" y="824" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="600" fill="#fff" text-anchor="middle" >3</text>
+<circle cx="1860" cy="750" r="7" fill="#ffffff" stroke="#d9561a" stroke-width="3"/>
+<text x="1842" y="756" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >COM</text>
+<circle cx="1860" cy="840" r="7" fill="#ffffff" stroke="#d9561a" stroke-width="3"/>
+<text x="1842" y="846" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >NO</text>
+<circle cx="1270" cy="950" r="7" fill="#ffffff" stroke="#d9561a" stroke-width="3"/>
+<text x="1252" y="956" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >M1 +</text>
+<circle cx="1270" cy="1000" r="7" fill="#ffffff" stroke="#d9561a" stroke-width="3"/>
+<text x="1252" y="1006" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >M1 −</text>
+<circle cx="1270" cy="1080" r="7" fill="#ffffff" stroke="#d9561a" stroke-width="3"/>
+<text x="1252" y="1086" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >M2 −</text>
+<circle cx="1270" cy="1130" r="7" fill="#ffffff" stroke="#d9561a" stroke-width="3"/>
+<text x="1252" y="1136" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="end" >M2 +</text>
+<circle cx="1510" cy="1080" r="7" fill="#ffffff" stroke="#d9561a" stroke-width="3"/>
+<path d="M1277 950 L1581 950 A9 9 0 0 1 1599 950 L1750 950 L1750 1010" fill="none" stroke="#d9561a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1277 1000 L1470 1000 L1470 980 L1581 980 A9 9 0 0 1 1599 980 L1741 980 A9 9 0 0 1 1759 980 L1810 980 L1810 1010" fill="none" stroke="#d9561a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1277 1080 L1503 1080" fill="none" stroke="#d9561a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1277 1130 L1340 1130 L1340 1215 L1902 1215 L1902 750 L1867 750" fill="none" stroke="#d9561a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1867 840 L1880 840 L1880 926 L1590 926 L1590 1010" fill="none" stroke="#d9561a" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1825" cy="795" r="13" fill="#c62f3b"/>
+<text x="1825" y="801" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="600" fill="#fff" text-anchor="middle" >4</text>
+<rect x="60" y="1262" width="1800" height="170" rx="12" fill="#ffffff" stroke="#dfe4ea" stroke-width="2"/>
+<text x="84" y="1374" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >GPIO5 (SDA) and GPIO6 (SCL) are the I²C pins chosen in the firmware of this project. The I²C connector of the Romeo mini uses GPIO8/9 and stays free.</text>
+<text x="84" y="1400" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >VCC of the digital ports (red pins) follows the Servo supply terminal if that is powered. No wire is visible there in the photos, so port 7 should supply 5 V. Not measured.</text>
+<text x="84" y="1422" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="15" font-weight="400" fill="#5d6673" text-anchor="start" >A bow in a line means: the wires cross without a connection.</text>
+<text x="84" y="1294" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#191919" text-anchor="start" >Rules used</text>
+<text x="84" y="1322" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >The two supplies share only the ground wire J5-33. No 5 V contact of the Romeo is ever connected to the FPGA.</text>
+<text x="84" y="1348" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >Power on: EGo1, then battery. Power off: battery, then EGo1.</text>
+<text x="980" y="1294" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="600" fill="#c62f3b" text-anchor="start" >Not recorded (red numbers)</text>
+<text x="980" y="1322" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >1  battery chemistry, voltage under load</text>
+<text x="1400" y="1322" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >2  power bank model</text>
+<text x="980" y="1348" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >3  relay module type, order of its + and − wires</text>
+<text x="1400" y="1348" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="17" font-weight="400" fill="#5d6673" text-anchor="start" >4  contact names (from the function, not printed)</text>
+</svg>

@@ -1,0 +1,9 @@
+build/
+__pycache__/
+*.jou
+*.log
+.Xil/
+xsim.dir/
+*.wdb
+*.pb
+artifacts/

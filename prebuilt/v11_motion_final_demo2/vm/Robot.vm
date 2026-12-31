@@ -1,0 +1,222 @@
+function Robot.command 0
+label WHILE1
+push constant 24596
+pop pointer 1
+push that 0
+push constant 1
+and
+push constant 0
+eq
+not
+not
+if-goto WEND2
+goto WHILE1
+label WEND2
+push constant 24592
+push argument 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24593
+push argument 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24594
+push argument 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24595
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return
+function Robot.stop 0
+push constant 0
+push constant 0
+push constant 0
+call Robot.command 3
+pop temp 0
+push constant 0
+return
+function Robot.drive 0
+push constant 1
+push argument 0
+push argument 1
+call Robot.command 3
+pop temp 0
+push constant 0
+return
+function Robot.turn 0
+push constant 1
+push argument 0
+push argument 0
+neg
+call Robot.command 3
+pop temp 0
+push constant 0
+return
+function Robot.forward 0
+push constant 1
+push argument 0
+push argument 0
+call Robot.command 3
+pop temp 0
+push constant 0
+return
+function Robot.zero 0
+push constant 2
+push constant 0
+push constant 0
+call Robot.command 3
+pop temp 0
+push constant 0
+return
+function Robot.arm 0
+push constant 3
+push constant 0
+push constant 0
+call Robot.command 3
+pop temp 0
+push constant 0
+return
+function Robot.clearFault 0
+push constant 4
+push constant 0
+push constant 0
+call Robot.command 3
+pop temp 0
+push constant 0
+return
+function Robot.refresh 0
+push constant 24602
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return
+function Robot.fresh 0
+push constant 24596
+pop pointer 1
+push that 0
+push constant 2
+and
+push constant 0
+eq
+not
+return
+function Robot.fault 2
+push constant 24597
+pop pointer 1
+push that 0
+push constant 32512
+and
+pop local 0
+push constant 0
+pop local 1
+label WHILE1
+push local 0
+push constant 0
+gt
+not
+if-goto WEND2
+push local 0
+push constant 256
+sub
+pop local 0
+push local 1
+push constant 1
+add
+pop local 1
+goto WHILE1
+label WEND2
+push local 1
+return
+function Robot.armed 0
+push constant 24597
+pop pointer 1
+push that 0
+push constant 4
+and
+push constant 0
+eq
+not
+return
+function Robot.imuValid 0
+push constant 24597
+pop pointer 1
+push that 0
+push constant 1
+and
+push constant 0
+eq
+not
+return
+function Robot.calibrated 0
+push constant 24597
+pop pointer 1
+push that 0
+push constant 2
+and
+push constant 0
+eq
+not
+return
+function Robot.ready 0
+call Robot.fresh 0
+not
+not
+if-goto ENDIF2
+push constant 0
+return
+label ENDIF2
+push constant 24597
+pop pointer 1
+push that 0
+push constant 3
+and
+push constant 3
+eq
+not
+not
+if-goto ENDIF4
+push constant 0
+return
+label ENDIF4
+push constant 24597
+pop pointer 1
+push that 0
+push constant 32544
+and
+push constant 0
+eq
+return
+function Robot.yaw 0
+push constant 24598
+pop pointer 1
+push that 0
+return
+function Robot.gz 0
+push constant 24599
+pop pointer 1
+push that 0
+return
+function Robot.sample 0
+push constant 24600
+pop pointer 1
+push that 0
+return
+function Robot.age 0
+push constant 24603
+pop pointer 1
+push that 0
+return

@@ -1,0 +1,46 @@
+// Screen region is plain storage: write 16384..16391 = -1, read back sum into R3
+// RUN 300
+// EXPECT RAM[3]=-8
+@SCREEN
+D=A
+@p
+M=D
+@8
+D=A
+@n
+M=D
+(W)
+@p
+A=M
+M=-1
+@p
+M=M+1
+@n
+MD=M-1
+@W
+D;JGT
+@R3
+M=0
+@SCREEN
+D=A
+@p
+M=D
+@8
+D=A
+@n
+M=D
+(R)
+@p
+A=M
+D=M
+@R3
+M=D+M
+@p
+M=M+1
+@n
+MD=M-1
+@R
+D;JGT
+(END)
+@END
+0;JMP

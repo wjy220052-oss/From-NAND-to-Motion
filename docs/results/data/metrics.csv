@@ -1,0 +1,105 @@
+metric,value,unit,n,selection
+runs_recorded,19.0,runs,19,all runs with a video
+runs_complete,15.0,runs,19,status lights and display in the video
+runs_OFF_COURSE,3.0,runs,19,status lights and display in the video
+runs_ESP32_MOTION_LIMIT,1.0,runs,19,status lights and display in the video
+turns_not_finished,1.0,turns,38,"X3 step 2, stopped by the ESP32; excluded from all turning errors"
+turn_coarse_error_mean_abs,4.452,deg,37,all finished turns
+turn_coarse_error_max_abs,10.305,deg,37,all finished turns
+turn_coarse_error_mean,0.478,deg,37,all finished turns
+turn_coarse_error_sd,5.334,deg,37,all finished turns
+turn_final_error_mean_abs,1.738,deg,37,all finished turns
+turn_final_error_max_abs,5.327,deg,37,all finished turns
+turn_final_error_mean,-0.505,deg,37,all finished turns
+turn_final_error_sd,2.105,deg,37,all finished turns
+first_turn_coarse_error_mean_abs,6.416,deg,13,"finished turns, first turn of a run = True"
+first_turn_coarse_error_max_abs,10.305,deg,13,"finished turns, first turn of a run = True"
+first_turn_coarse_error_mean,6.416,deg,13,"finished turns, first turn of a run = True"
+first_turn_coarse_error_sd,2.654,deg,13,"finished turns, first turn of a run = True"
+first_turn_final_error_mean_abs,1.454,deg,13,"finished turns, first turn of a run = True"
+first_turn_final_error_max_abs,5.327,deg,13,"finished turns, first turn of a run = True"
+first_turn_final_error_mean,1.245,deg,13,"finished turns, first turn of a run = True"
+first_turn_final_error_sd,1.524,deg,13,"finished turns, first turn of a run = True"
+later_turns_coarse_error_mean_abs,3.388,deg,24,"finished turns, first turn of a run = False"
+later_turns_coarse_error_max_abs,9.767,deg,24,"finished turns, first turn of a run = False"
+later_turns_coarse_error_mean,-2.738,deg,24,"finished turns, first turn of a run = False"
+later_turns_coarse_error_sd,3.183,deg,24,"finished turns, first turn of a run = False"
+later_turns_final_error_mean_abs,1.892,deg,24,"finished turns, first turn of a run = False"
+later_turns_final_error_max_abs,5.263,deg,24,"finished turns, first turn of a run = False"
+later_turns_final_error_mean,-1.453,deg,24,"finished turns, first turn of a run = False"
+later_turns_final_error_sd,1.748,deg,24,"finished turns, first turn of a run = False"
+turn_45_coarse_error_mean_abs,0.704,deg,4,"finished turns of 45 deg, both directions"
+turn_45_coarse_error_max_abs,1.137,deg,4,"finished turns of 45 deg, both directions"
+turn_45_coarse_error_mean,0.528,deg,4,"finished turns of 45 deg, both directions"
+turn_45_coarse_error_sd,0.677,deg,4,"finished turns of 45 deg, both directions"
+turn_45_final_error_mean_abs,0.748,deg,4,"finished turns of 45 deg, both directions"
+turn_45_final_error_max_abs,1.125,deg,4,"finished turns of 45 deg, both directions"
+turn_45_final_error_mean,0.531,deg,4,"finished turns of 45 deg, both directions"
+turn_45_final_error_sd,0.728,deg,4,"finished turns of 45 deg, both directions"
+turn_90_coarse_error_mean_abs,4.355,deg,20,"finished turns of 90 deg, both directions"
+turn_90_coarse_error_max_abs,10.305,deg,20,"finished turns of 90 deg, both directions"
+turn_90_coarse_error_mean,0.542,deg,20,"finished turns of 90 deg, both directions"
+turn_90_coarse_error_sd,5.178,deg,20,"finished turns of 90 deg, both directions"
+turn_90_final_error_mean_abs,2.02,deg,20,"finished turns of 90 deg, both directions"
+turn_90_final_error_max_abs,5.263,deg,20,"finished turns of 90 deg, both directions"
+turn_90_final_error_mean,-0.989,deg,20,"finished turns of 90 deg, both directions"
+turn_90_final_error_sd,2.182,deg,20,"finished turns of 90 deg, both directions"
+turn_135_coarse_error_mean_abs,5.755,deg,13,"finished turns of 135 deg, both directions"
+turn_135_coarse_error_max_abs,9.767,deg,13,"finished turns of 135 deg, both directions"
+turn_135_coarse_error_mean,0.364,deg,13,"finished turns of 135 deg, both directions"
+turn_135_coarse_error_sd,6.539,deg,13,"finished turns of 135 deg, both directions"
+turn_135_final_error_mean_abs,1.609,deg,13,"finished turns of 135 deg, both directions"
+turn_135_final_error_max_abs,5.327,deg,13,"finished turns of 135 deg, both directions"
+turn_135_final_error_mean,-0.079,deg,13,"finished turns of 135 deg, both directions"
+turn_135_final_error_sd,2.162,deg,13,"finished turns of 135 deg, both directions"
+turn_pair_135_final_error_mean_abs,1.158,deg,6,runs T1-T3 only (two 135 deg turns without straight legs)
+turn_pair_135_final_error_max_abs,2.292,deg,6,runs T1-T3 only (two 135 deg turns without straight legs)
+turn_pair_135_final_error_mean,-0.328,deg,6,runs T1-T3 only (two 135 deg turns without straight legs)
+turn_pair_135_final_error_sd,1.486,deg,6,runs T1-T3 only (two 135 deg turns without straight legs)
+hold_off_heading_error_mean_abs,9.876,deg,3,"first leg of L1-L3, session A"
+hold_off_heading_error_max_abs,12.164,deg,3,"first leg of L1-L3, session A"
+hold_off_heading_error_mean,-9.876,deg,3,"first leg of L1-L3, session A"
+hold_off_heading_error_sd,2.787,deg,3,"first leg of L1-L3, session A"
+hold_off_sideways_mean_abs,17.45,mm,3,"first leg of L1-L3, session A"
+hold_off_length_mean,144.958,mm,3,"first leg of L1-L3, session A"
+hold_off_length_sd,11.486,mm,3,"first leg of L1-L3, session A"
+hold_on_A_heading_error_mean_abs,3.263,deg,6,"first leg of N1-N3 and SQ1-SQ3, session A"
+hold_on_A_heading_error_max_abs,8.433,deg,6,"first leg of N1-N3 and SQ1-SQ3, session A"
+hold_on_A_heading_error_mean,-0.749,deg,6,"first leg of N1-N3 and SQ1-SQ3, session A"
+hold_on_A_heading_error_sd,4.375,deg,6,"first leg of N1-N3 and SQ1-SQ3, session A"
+hold_on_A_sideways_mean_abs,6.607,mm,6,"first leg of N1-N3 and SQ1-SQ3, session A"
+hold_on_A_length_mean,157.205,mm,6,"first leg of N1-N3 and SQ1-SQ3, session A"
+hold_on_A_length_sd,9.529,mm,6,"first leg of N1-N3 and SQ1-SQ3, session A"
+hold_on_BC_heading_error_mean_abs,8.305,deg,5,"first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+hold_on_BC_heading_error_max_abs,13.506,deg,5,"first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+hold_on_BC_heading_error_mean,8.305,deg,5,"first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+hold_on_BC_heading_error_sd,4.635,deg,5,"first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+hold_on_BC_sideways_mean_abs,10.123,mm,5,"first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+hold_on_BC_length_mean,140.495,mm,5,"first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+hold_on_BC_length_sd,16.786,mm,5,"first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+legs_total,39.0,legs,39,"all straight legs, finished or not"
+legs_wheel_flag,9.0,legs,39,"one wheel >= 130 ms late, below 60 % of the median speed per duty, or not driving (video-estimated)"
+legs_flag_swing_mean,20.493,deg,9,flagged legs
+legs_flag_free_hold_on_swing_mean,5.069,deg,27,"legs without flag, heading hold on"
+legs_flag_free_all_swing_mean,5.522,deg,30,"legs without flag, heading hold on or off"
+start_end_gap_SQ1,19.585,mm,1,square
+start_end_gap_SQ2,31.023,mm,1,square
+start_end_gap_SQ3,41.86,mm,1,square
+end_offset_N1,45.101,mm,1,letter N (135 deg turns)
+end_offset_N2,23.544,mm,1,letter N (135 deg turns)
+end_offset_N3,33.708,mm,1,letter N (135 deg turns)
+start_end_gap_SQ4,63.906,mm,1,square
+end_offset_NS1,37.049,mm,1,letter N (90 + 45 deg turns)
+end_offset_NS2,66.115,mm,1,letter N (90 + 45 deg turns)
+cal4_turn_error_ok_mean_abs,0.748,deg,7,"CAL4 camera check, trials marked OK"
+cal4_turn_error_ok_max_abs,1.58,deg,7,"CAL4 camera check, trials marked OK"
+cal4_turn_error_ok_mean,-0.616,deg,7,"CAL4 camera check, trials marked OK"
+cal4_turn_error_ok_sd,0.737,deg,7,"CAL4 camera check, trials marked OK"
+cal4_turn_error_all_mean_abs,1.029,deg,8,"CAL4 camera check, all trials (R1-1 has an end frame before standstill)"
+cal4_turn_error_all_max_abs,2.997,deg,8,"CAL4 camera check, all trials (R1-1 has an end frame before standstill)"
+cal4_turn_error_all_mean,-0.914,deg,8,"CAL4 camera check, all trials (R1-1 has an end frame before standstill)"
+cal4_turn_error_all_sd,1.084,deg,8,"CAL4 camera check, all trials (R1-1 has an end frame before standstill)"
+baseline_overshoot_imu_mean_abs,52.4,deg,15,"2026-12-25, no early switch-off, no correction; IMU reading, not camera"
+baseline_overshoot_imu_max_abs,62.8,deg,15,"2026-12-25, no early switch-off, no correction; IMU reading, not camera"
+baseline_overshoot_imu_mean,52.4,deg,15,"2026-12-25, no early switch-off, no correction; IMU reading, not camera"
+baseline_overshoot_imu_sd,5.477,deg,15,"2026-12-25, no early switch-off, no correction; IMU reading, not camera"

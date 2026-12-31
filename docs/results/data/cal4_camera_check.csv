@@ -1,0 +1,9 @@
+trial,status,target_turn_deg,camera_turn_deg,camera_uncertainty_deg,optical_flow_turn_deg,note
+R1-1,WARN,90,87.003,0.977,86.377,end frame chosen while the robot was still turning (1.1 deg in 3 frames)
+R1-2,OK,-90,-90.032,0.964,-89.501,
+R1-3,OK,45,45.428,0.605,45.008,
+R1-4,OK,-45,-44.009,0.688,-43.558,
+R2-1,OK,90,88.717,0.961,88.095,
+R2-2,OK,-90,-89.232,0.845,-88.835,
+R2-3,OK,45,43.42,0.541,43.169,
+R2-4,OK,-45,-44.847,0.882,-44.242,

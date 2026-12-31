@@ -1,0 +1,173 @@
+// =====================================================================
+// h03_link_check.asm - H03 FPGA <-> ESP32 link check. NEVER commands motion:
+// the only command it sends is STOP (always harmless), every 100 ms.
+//
+// Every 100 ms: send STOP, take a snapshot, show:
+//   LED[7:0]  = ROBOT_STATUS bits (0 TX_BUSY, 1 RX_FRESH, 2 RX_NEW, 3 RX_ERR, 4 TX_OVERRUN, 5 RX_EVER)
+//   LED[15:8] = ESP flags (8 IMU_VALID, 9 CAL_OK, 10 ARMED, 11 MOTOR_ACTIVE, 12 RELAY_ON,
+//               13 FAULT_LATCHED, 14 ACK_OK, 15 OLED_OK)
+//   SEG       = selected by SW[2:0]:
+//               0 yaw (0.1 deg)   1 IMU sample counter   2 good frames   3 rejected frames
+//               4 ACK seq         5 age (ms)             6 fault<<8|flags 7 last sent seq
+// =====================================================================
+    @TICK
+    D=M
+    @tlast
+    M=D
+(LOOP)
+    @TICK
+    D=M
+    @tlast
+    D=D-M
+    @100
+    D=D-A
+    @LOOP
+    D;JLT
+    @TICK
+    D=M
+    @tlast
+    M=D
+    // ---- send STOP if the transmitter is idle (otherwise skip this round) ----
+    @ROBOT_STATUS
+    D=M
+    @ST_TX_BUSY
+    D=D&A
+    @NOSEND
+    D;JNE
+    @OP_STOP
+    D=A
+    @ROBOT_OP
+    M=D
+    @ROBOT_M1
+    M=0
+    @ROBOT_M2
+    M=0
+    @ROBOT_SEND
+    M=1
+(NOSEND)
+    @ROBOT_SNAP
+    M=1
+    // ---- LED = status | flags << 8 ----
+    @ROBOT_FLAGS
+    D=M
+    @255
+    D=D&A
+    @sh
+    M=D
+    D=D+M
+    @sh
+    M=D
+    D=D+M
+    @sh
+    M=D
+    D=D+M
+    @sh
+    M=D
+    D=D+M
+    @sh
+    M=D
+    D=D+M
+    @sh
+    M=D
+    D=D+M
+    @sh
+    M=D
+    D=D+M
+    @sh
+    M=D
+    D=D+M
+    @hi
+    M=D
+    @ROBOT_STATUS
+    D=M
+    @255
+    D=D&A
+    @hi
+    D=D|M
+    @LED
+    M=D
+    // ---- SEG selected by SW[2:0] ----
+    @SW
+    D=M
+    @7
+    D=D&A
+    @sel
+    M=D
+    @ROBOT_YAW
+    D=A
+    @src
+    M=D
+    @sel
+    D=M
+    @SHOW
+    D;JEQ
+    @ROBOT_SAMPLE
+    D=A
+    @src
+    M=D
+    @sel
+    D=M-1
+    @SHOW
+    D;JEQ
+    @ROBOT_RXOK
+    D=A
+    @src
+    M=D
+    @sel
+    D=M
+    @2
+    D=D-A
+    @SHOW
+    D;JEQ
+    @ROBOT_RXBAD
+    D=A
+    @src
+    M=D
+    @sel
+    D=M
+    @3
+    D=D-A
+    @SHOW
+    D;JEQ
+    @ROBOT_ACK
+    D=A
+    @src
+    M=D
+    @sel
+    D=M
+    @4
+    D=D-A
+    @SHOW
+    D;JEQ
+    @ROBOT_AGE
+    D=A
+    @src
+    M=D
+    @sel
+    D=M
+    @5
+    D=D-A
+    @SHOW
+    D;JEQ
+    @ROBOT_FLAGS
+    D=A
+    @src
+    M=D
+    @sel
+    D=M
+    @6
+    D=D-A
+    @SHOW
+    D;JEQ
+    @ROBOT_SEND
+    D=A
+    @src
+    M=D
+(SHOW)
+    @src
+    A=M
+    D=M
+    @SEG
+    M=D
+    @LOOP
+    0;JMP

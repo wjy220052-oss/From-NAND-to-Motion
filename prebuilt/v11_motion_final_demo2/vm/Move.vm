@@ -1,0 +1,2181 @@
+function Move.__init 0
+push constant 120
+pop static 4
+push constant 90
+pop static 5
+push constant 80
+pop static 6
+push constant 45
+pop static 15
+push constant 27
+pop static 17
+push constant 160
+pop static 18
+push constant 4000
+pop static 20
+push constant 0
+return
+function Move.setTurnSpeed 0
+push argument 0
+pop static 4
+push constant 0
+return
+function Move.setLead 0
+push argument 0
+pop static 6
+push constant 0
+return
+function Move.setPredict 0
+push argument 0
+pop static 7
+push constant 0
+return
+function Move.setCruise 0
+push argument 0
+pop static 8
+push constant 0
+return
+function Move.stopRate 0
+push static 10
+return
+function Move.setQuiet 0
+push constant 0
+not
+pop static 26
+push constant 0
+return
+function Move.mul8 2
+push constant 0
+pop local 0
+push constant 1
+pop local 1
+label WHILE1
+push local 1
+push constant 256
+lt
+not
+if-goto WEND2
+push argument 1
+push local 1
+and
+push constant 0
+gt
+not
+if-goto ENDIF4
+push local 0
+push argument 0
+add
+pop local 0
+label ENDIF4
+push argument 0
+push argument 0
+add
+pop argument 0
+push local 1
+push local 1
+add
+pop local 1
+goto WHILE1
+label WEND2
+push local 0
+return
+function Move.rate4 1
+push constant 0
+pop local 0
+label WHILE1
+push argument 0
+push constant 400
+lt
+not
+not
+if-goto WEND2
+push argument 0
+push constant 400
+sub
+pop argument 0
+push local 0
+push constant 10
+add
+pop local 0
+goto WHILE1
+label WEND2
+label WHILE3
+push argument 0
+push constant 40
+lt
+not
+not
+if-goto WEND4
+push argument 0
+push constant 40
+sub
+pop argument 0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE3
+label WEND4
+push local 0
+push constant 140
+gt
+not
+if-goto ENDIF6
+push constant 140
+return
+label ENDIF6
+push local 0
+return
+function Move.msToStop 5
+push argument 0
+push constant 0
+gt
+not
+not
+if-goto ENDIF2
+push constant 0
+return
+label ENDIF2
+push argument 0
+push constant 1300
+gt
+not
+if-goto ENDIF4
+push constant 99
+return
+label ENDIF4
+push argument 1
+call Move.rate4 1
+pop local 0
+call Robot.age 0
+pop local 1
+push local 1
+push constant 40
+gt
+not
+if-goto ENDIF6
+push constant 40
+pop local 1
+label ENDIF6
+push argument 0
+push constant 25
+call Move.mul8 2
+pop local 2
+push local 0
+push static 7
+push local 1
+add
+call Move.mul8 2
+pop local 3
+push constant 0
+pop local 4
+label WHILE7
+push local 4
+push constant 20
+lt
+not
+if-goto WEND8
+push local 3
+push local 2
+lt
+not
+not
+if-goto ENDIF10
+push local 4
+return
+label ENDIF10
+push local 3
+push local 0
+add
+pop local 3
+push local 4
+push constant 1
+add
+pop local 4
+goto WHILE7
+label WEND8
+push constant 99
+return
+function Move.failed 0
+push static 0
+push constant 0
+gt
+return
+function Move.stopReason 0
+push static 0
+return
+function Move.showPhase 0
+push constant 24611
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 18512
+pop that 0
+push constant 21313
+pop that 0
+push constant 8261
+pop that 0
+push argument 0
+push constant 0
+eq
+not
+if-goto ELSE1
+push constant 24612
+pop pointer 1
+push constant 16727
+pop that 0
+push constant 21577
+pop that 0
+push constant 21280
+pop that 0
+push constant 20037
+pop that 0
+push constant 20307
+pop that 0
+push constant 82
+pop that 0
+goto ENDIF2
+label ELSE1
+push argument 0
+push constant 1
+eq
+not
+if-goto ELSE3
+push constant 24612
+pop pointer 1
+push constant 16727
+pop that 0
+push constant 21577
+pop that 0
+push constant 16928
+pop that 0
+push constant 20303
+pop that 0
+push constant 8276
+pop that 0
+push constant 21825
+pop that 0
+push constant 18516
+pop that 0
+goto ENDIF4
+label ELSE3
+push argument 0
+push constant 2
+eq
+not
+if-goto ELSE5
+push constant 24612
+pop pointer 1
+push constant 21842
+pop that 0
+push constant 20046
+pop that 0
+push constant 20041
+pop that 0
+push constant 71
+pop that 0
+goto ENDIF6
+label ELSE5
+push argument 0
+push constant 3
+eq
+not
+if-goto ELSE7
+push constant 24612
+pop pointer 1
+push constant 20292
+pop that 0
+push constant 17742
+pop that 0
+goto ENDIF8
+label ELSE7
+push argument 0
+push constant 5
+eq
+not
+if-goto ELSE9
+push constant 24612
+pop pointer 1
+push constant 21317
+pop that 0
+push constant 8272
+pop that 0
+push constant 16710
+pop that 0
+push constant 19541
+pop that 0
+push constant 8276
+pop that 0
+call Robot.fault 0
+call Out.num 1
+pop temp 0
+goto ENDIF10
+label ELSE9
+push constant 24612
+pop pointer 1
+push constant 21587
+pop that 0
+push constant 20559
+pop that 0
+push constant 17744
+pop that 0
+push constant 14916
+pop that 0
+push constant 17952
+pop that 0
+push constant 21825
+pop that 0
+push constant 21580
+pop that 0
+label ENDIF10
+label ENDIF8
+label ENDIF6
+label ENDIF4
+label ENDIF2
+push constant 0
+return
+function Move.reasonName 0
+push argument 0
+push constant 1
+eq
+not
+if-goto ELSE1
+push constant 24612
+pop pointer 1
+push constant 20291
+pop that 0
+push constant 20557
+pop that 0
+push constant 17740
+pop that 0
+push constant 17748
+pop that 0
+goto ENDIF2
+label ELSE1
+push argument 0
+push constant 2
+eq
+not
+if-goto ELSE3
+push constant 24612
+pop pointer 1
+push constant 18764
+pop that 0
+push constant 19278
+pop that 0
+push constant 21280
+pop that 0
+push constant 16724
+pop that 0
+push constant 17740
+pop that 0
+goto ENDIF4
+label ELSE3
+push argument 0
+push constant 3
+eq
+not
+if-goto ELSE5
+push constant 24612
+pop pointer 1
+push constant 17747
+pop that 0
+push constant 21326
+pop that 0
+push constant 21071
+pop that 0
+push constant 18720
+pop that 0
+push constant 22094
+pop that 0
+push constant 19521
+pop that 0
+goto ENDIF6
+label ELSE5
+push argument 0
+push constant 4
+eq
+not
+if-goto ELSE7
+push constant 24612
+pop pointer 1
+push constant 21317
+pop that 0
+push constant 8272
+pop that 0
+push constant 16710
+pop that 0
+push constant 19541
+pop that 0
+push constant 8276
+pop that 0
+call Robot.fault 0
+call Out.num 1
+pop temp 0
+goto ENDIF8
+label ELSE7
+push argument 0
+push constant 5
+eq
+not
+if-goto ELSE9
+push constant 24612
+pop pointer 1
+push constant 16712
+pop that 0
+push constant 19267
+pop that 0
+push constant 21536
+pop that 0
+push constant 19785
+pop that 0
+push constant 20293
+pop that 0
+push constant 21589
+pop that 0
+goto ENDIF10
+label ELSE9
+push argument 0
+push constant 7
+eq
+not
+if-goto ELSE11
+push constant 24612
+pop pointer 1
+push constant 19785
+pop that 0
+push constant 8277
+pop that 0
+push constant 21062
+pop that 0
+push constant 23119
+pop that 0
+push constant 20037
+pop that 0
+goto ENDIF12
+label ELSE11
+push constant 24612
+pop pointer 1
+push constant 21842
+pop that 0
+push constant 20046
+pop that 0
+push constant 20041
+pop that 0
+push constant 71
+pop that 0
+label ENDIF12
+label ENDIF10
+label ENDIF8
+label ENDIF6
+label ENDIF4
+label ENDIF2
+push constant 0
+return
+function Move.showLink 0
+push constant 24608
+push constant 160
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+call Robot.fresh 0
+not
+not
+if-goto ENDIF2
+push constant 24612
+pop pointer 1
+push constant 18764
+pop that 0
+push constant 19278
+pop that 0
+push constant 21280
+pop that 0
+push constant 16724
+pop that 0
+push constant 17740
+pop that 0
+push constant 16672
+pop that 0
+push constant 17735
+pop that 0
+push constant 32
+pop that 0
+call Robot.age 0
+call Out.num 1
+pop temp 0
+push constant 24609
+pop pointer 1
+push constant 32
+pop that 0
+push constant 24608
+push constant 128
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 16729
+pop that 0
+push constant 8279
+pop that 0
+push constant 21280
+pop that 0
+push constant 16724
+pop that 0
+push constant 17740
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+push constant 0
+return
+label ENDIF2
+push constant 24612
+pop pointer 1
+push constant 18764
+pop that 0
+push constant 19278
+pop that 0
+push constant 20256
+pop that 0
+push constant 8267
+pop that 0
+push constant 19785
+pop that 0
+push constant 8277
+pop that 0
+call Robot.imuValid 0
+not
+if-goto SC5
+call Robot.calibrated 0
+goto SCEND6
+label SC5
+push constant 0
+label SCEND6
+not
+if-goto ELSE3
+push constant 24612
+pop pointer 1
+push constant 19279
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+push constant 32
+pop that 0
+goto ENDIF4
+label ELSE3
+call Robot.imuValid 0
+not
+if-goto ELSE7
+push constant 24612
+pop pointer 1
+push constant 16707
+pop that 0
+push constant 11852
+pop that 0
+push constant 11822
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 8224
+pop that 0
+push constant 32
+pop that 0
+goto ENDIF8
+label ELSE7
+push constant 24612
+pop pointer 1
+push constant 16706
+pop that 0
+push constant 68
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+label ENDIF8
+label ENDIF4
+push constant 24608
+push constant 128
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 16729
+pop that 0
+push constant 8279
+pop that 0
+call Robot.yaw 0
+call Out.dec1 1
+pop temp 0
+push constant 24612
+pop pointer 1
+push constant 17440
+pop that 0
+push constant 18245
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+push constant 32
+pop that 0
+push constant 0
+return
+function Move.show 0
+push static 26
+not
+if-goto ENDIF2
+push constant 0
+return
+label ENDIF2
+push constant 24581
+pop pointer 1
+push that 0
+push static 25
+sub
+push constant 100
+lt
+not
+if-goto ENDIF4
+push constant 0
+return
+label ENDIF4
+push constant 24581
+pop pointer 1
+push that 0
+pop static 25
+call Move.showLink 0
+pop temp 0
+push constant 24608
+push constant 192
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 19779
+pop that 0
+push constant 21316
+pop that 0
+push constant 32
+pop that 0
+push static 2
+call Out.num 1
+pop temp 0
+push constant 24612
+pop pointer 1
+push constant 8224
+pop that 0
+push constant 0
+return
+function Move.period 2
+label WHILE1
+push constant 24581
+pop pointer 1
+push that 0
+push static 21
+sub
+push constant 20
+lt
+not
+if-goto WEND2
+goto WHILE1
+label WEND2
+push constant 24581
+pop pointer 1
+push that 0
+pop static 21
+call Robot.refresh 0
+pop temp 0
+call Robot.fresh 0
+not
+not
+if-goto ENDIF4
+push constant 2
+call Move.fail 1
+pop temp 0
+push constant 0
+return
+label ENDIF4
+call Robot.fault 0
+push constant 0
+gt
+not
+if-goto ENDIF6
+push constant 4
+call Move.fail 1
+pop temp 0
+push constant 0
+return
+label ENDIF6
+call Robot.ready 0
+not
+not
+if-goto ENDIF8
+push constant 3
+call Move.fail 1
+pop temp 0
+push constant 0
+return
+label ENDIF8
+call Robot.sample 0
+pop local 0
+push local 0
+push static 22
+eq
+not
+if-goto ELSE9
+push constant 24581
+pop pointer 1
+push that 0
+push static 23
+sub
+push constant 100
+lt
+not
+not
+if-goto ENDIF12
+push constant 7
+call Move.fail 1
+pop temp 0
+push constant 0
+return
+label ENDIF12
+goto ENDIF10
+label ELSE9
+push local 0
+pop static 22
+push constant 24581
+pop pointer 1
+push that 0
+pop static 23
+label ENDIF10
+call Robot.yaw 0
+pop local 1
+push constant 24579
+push local 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 1
+push constant 10000
+gt
+if-goto SC15
+push local 1
+push constant 10000
+neg
+lt
+goto SCEND16
+label SC15
+push constant 0
+not
+label SCEND16
+not
+if-goto ENDIF14
+push constant 3
+call Move.fail 1
+pop temp 0
+push constant 0
+return
+label ENDIF14
+call Move.show 0
+pop temp 0
+push constant 0
+not
+return
+function Move.fail 0
+push argument 0
+pop static 0
+call Robot.stop 0
+pop temp 0
+call Robot.stop 0
+pop temp 0
+push static 2
+push constant 2
+add
+pop static 2
+push constant 4
+call Move.showPhase 1
+pop temp 0
+push constant 24611
+push constant 7
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 21587
+pop that 0
+push constant 20559
+pop that 0
+push constant 8250
+pop that 0
+push argument 0
+call Move.reasonName 1
+pop temp 0
+push static 26
+not
+not
+if-goto ENDIF2
+call Move.showLink 0
+pop temp 0
+label ENDIF2
+push constant 0
+return
+function Move.stillReset 0
+call Robot.gz 0
+pop static 28
+push static 28
+pop static 29
+push constant 24581
+pop pointer 1
+push that 0
+pop static 30
+push constant 0
+return
+function Move.still 1
+call Robot.gz 0
+pop local 0
+push local 0
+push static 28
+lt
+not
+if-goto ENDIF2
+push local 0
+pop static 28
+label ENDIF2
+push local 0
+push static 29
+gt
+not
+if-goto ENDIF4
+push local 0
+pop static 29
+label ENDIF4
+push static 29
+push static 28
+sub
+push constant 20
+gt
+not
+if-goto ENDIF6
+call Move.stillReset 0
+pop temp 0
+label ENDIF6
+push constant 24581
+pop pointer 1
+push that 0
+push static 30
+sub
+push constant 1000
+lt
+not
+return
+function Move.clearable 0
+push argument 0
+push constant 0
+gt
+not
+if-goto SC3
+push argument 0
+push constant 4
+eq
+not
+goto SCEND4
+label SC3
+push constant 0
+label SCEND4
+not
+if-goto SC1
+push argument 0
+push constant 7
+eq
+not
+goto SCEND2
+label SC1
+push constant 0
+label SCEND2
+return
+function Move.showFault 0
+push constant 24581
+pop pointer 1
+push that 0
+push static 25
+sub
+push constant 100
+lt
+not
+if-goto ENDIF2
+push constant 0
+return
+label ENDIF2
+push constant 24581
+pop pointer 1
+push that 0
+pop static 25
+push constant 5
+call Move.showPhase 1
+pop temp 0
+push constant 24608
+push constant 128
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 23111
+pop that 0
+push constant 8224
+pop that 0
+call Robot.gz 0
+call Out.dec1 1
+pop temp 0
+push constant 24612
+pop pointer 1
+push constant 17440
+pop that 0
+push constant 18245
+pop that 0
+push constant 21295
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+push constant 24608
+push constant 160
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push argument 0
+push constant 3
+eq
+not
+if-goto ELSE3
+push constant 24612
+pop pointer 1
+push constant 16707
+pop that 0
+push constant 8268
+pop that 0
+push constant 17746
+pop that 0
+push constant 17738
+pop that 0
+push constant 21571
+pop that 0
+push constant 17477
+pop that 0
+push constant 8250
+pop that 0
+push constant 20301
+pop that 0
+push constant 17750
+pop that 0
+push constant 16196
+pop that 0
+push constant 32
+pop that 0
+goto ENDIF4
+label ELSE3
+push constant 21
+call Out.spaces 1
+pop temp 0
+label ENDIF4
+push constant 24608
+push constant 224
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push argument 0
+call Move.clearable 1
+not
+if-goto ELSE5
+push constant 24612
+pop pointer 1
+push constant 20290
+pop that 0
+push constant 21583
+pop that 0
+push constant 15648
+pop that 0
+push constant 17184
+pop that 0
+push constant 17740
+pop that 0
+push constant 21057
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+push constant 8224
+pop that 0
+push constant 32
+pop that 0
+goto ENDIF6
+label ELSE5
+push constant 24612
+pop pointer 1
+push constant 20304
+pop that 0
+push constant 17751
+pop that 0
+push constant 8274
+pop that 0
+push constant 22851
+pop that 0
+push constant 19523
+pop that 0
+push constant 69
+pop that 0
+push constant 10
+call Out.spaces 1
+pop temp 0
+label ENDIF6
+push constant 0
+return
+function Move.start 3
+push constant 0
+pop static 0
+push constant 0
+pop static 19
+push constant 24577
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+call Out.clear 0
+pop temp 0
+push constant 24608
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 27
+push constant 0
+eq
+not
+if-goto ENDIF2
+push constant 24612
+pop pointer 1
+push constant 21574
+pop that 0
+push constant 19790
+pop that 0
+push constant 22048
+pop that 0
+push constant 11825
+pop that 0
+push constant 8241
+pop that 0
+push constant 20301
+pop that 0
+push constant 18772
+pop that 0
+push constant 20047
+pop that 0
+label ENDIF2
+push constant 9
+pop local 0
+push constant 0
+pop local 1
+call Robot.refresh 0
+pop temp 0
+call Move.stillReset 0
+pop temp 0
+label WHILE3
+push local 1
+not
+if-goto SC7
+call Robot.fresh 0
+goto SCEND8
+label SC7
+push constant 0
+label SCEND8
+not
+if-goto SC5
+call Robot.armed 0
+goto SCEND6
+label SC5
+push constant 0
+label SCEND6
+not
+not
+if-goto WEND4
+call Robot.fault 0
+pop local 2
+call Robot.fresh 0
+not
+if-goto SC11
+call Robot.armed 0
+goto SCEND12
+label SC11
+push constant 0
+label SCEND12
+not
+if-goto ELSE9
+call Robot.stop 0
+pop temp 0
+push constant 100
+call Board.wait 1
+pop temp 0
+goto ENDIF10
+label ELSE9
+call Robot.fresh 0
+not
+if-goto SC15
+push local 2
+push constant 0
+gt
+goto SCEND16
+label SC15
+push constant 0
+label SCEND16
+not
+if-goto ELSE13
+push local 0
+push constant 5
+eq
+not
+not
+if-goto ENDIF18
+push constant 5
+pop local 0
+call Move.stillReset 0
+pop temp 0
+label ENDIF18
+push constant 24579
+push constant 3584
+push local 2
+add
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 2
+call Move.showFault 1
+pop temp 0
+call Move.still 0
+not
+if-goto SC21
+push local 2
+call Move.clearable 1
+goto SCEND22
+label SC21
+push constant 0
+label SCEND22
+not
+if-goto ENDIF20
+call Robot.clearFault 0
+pop temp 0
+push static 2
+push constant 1
+add
+pop static 2
+call Move.stillReset 0
+pop temp 0
+push constant 100
+call Board.wait 1
+pop temp 0
+label ENDIF20
+goto ENDIF14
+label ELSE13
+call Robot.ready 0
+not
+if-goto ELSE23
+push constant 0
+not
+pop local 1
+push local 0
+push constant 1
+eq
+not
+not
+if-goto ENDIF26
+push constant 1
+pop local 0
+push constant 1
+call Move.showPhase 1
+pop temp 0
+push constant 24611
+push constant 7
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 20547
+pop that 0
+push constant 8277
+pop that 0
+push constant 16712
+pop that 0
+push constant 19267
+pop that 0
+push constant 21024
+pop that 0
+push constant 20053
+pop that 0
+push constant 18766
+pop that 0
+push constant 18254
+pop that 0
+push constant 24579
+push constant 2576
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label ENDIF26
+call Robot.arm 0
+pop temp 0
+push static 2
+push constant 1
+add
+pop static 2
+push constant 200
+call Board.wait 1
+pop temp 0
+call Robot.refresh 0
+pop temp 0
+call Move.showLink 0
+pop temp 0
+goto ENDIF24
+label ELSE23
+push local 0
+push constant 0
+eq
+not
+not
+if-goto ENDIF28
+push constant 0
+pop local 0
+push constant 0
+call Move.showPhase 1
+pop temp 0
+push constant 24611
+push constant 7
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 17739
+pop that 0
+push constant 20549
+pop that 0
+push constant 21024
+pop that 0
+push constant 16975
+pop that 0
+push constant 21583
+pop that 0
+push constant 21280
+pop that 0
+push constant 18772
+pop that 0
+push constant 19532
+pop that 0
+push constant 24579
+push constant 2560
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label ENDIF28
+call Move.show 0
+pop temp 0
+label ENDIF24
+label ENDIF14
+label ENDIF10
+call Robot.refresh 0
+pop temp 0
+goto WHILE3
+label WEND4
+call Robot.zero 0
+pop temp 0
+push static 2
+push constant 1
+add
+pop static 2
+push constant 100
+call Board.wait 1
+pop temp 0
+call Robot.refresh 0
+pop temp 0
+push constant 24581
+pop pointer 1
+push that 0
+pop static 21
+push static 21
+pop static 23
+call Robot.sample 0
+pop static 22
+push constant 2
+call Move.showPhase 1
+pop temp 0
+push constant 24611
+push constant 7
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return
+function Move.turn 9
+push static 0
+push constant 0
+gt
+not
+if-goto ENDIF2
+push constant 0
+return
+label ENDIF2
+push constant 24581
+pop pointer 1
+push that 0
+pop local 0
+call Robot.yaw 0
+pop static 9
+push constant 0
+pop static 10
+push argument 0
+push static 9
+sub
+push constant 0
+lt
+not
+pop local 1
+push constant 0
+pop local 2
+push constant 0
+pop local 3
+push static 19
+push constant 1
+add
+pop static 19
+label WHILE3
+push constant 0
+not
+not
+if-goto WEND4
+call Move.period 0
+not
+not
+if-goto ENDIF6
+push constant 0
+return
+label ENDIF6
+push constant 24581
+pop pointer 1
+push that 0
+push local 0
+sub
+push static 20
+gt
+not
+if-goto ENDIF8
+push constant 5
+call Move.fail 1
+pop temp 0
+push constant 0
+return
+label ENDIF8
+push argument 0
+call Robot.yaw 0
+sub
+pop local 4
+call Robot.gz 0
+pop local 5
+push local 1
+not
+not
+if-goto ENDIF10
+push local 4
+neg
+pop local 4
+push local 5
+neg
+pop local 5
+label ENDIF10
+push local 4
+push static 6
+sub
+pop local 4
+push constant 99
+pop local 6
+push static 7
+push constant 0
+eq
+not
+if-goto ELSE11
+push local 4
+push constant 0
+gt
+not
+not
+if-goto ENDIF14
+push constant 0
+pop local 6
+label ENDIF14
+goto ENDIF12
+label ELSE11
+push local 5
+push local 2
+sub
+pop local 7
+push local 7
+push constant 0
+lt
+not
+if-goto ELSE15
+push constant 0
+pop local 7
+goto ENDIF16
+label ELSE15
+push local 7
+push constant 1000
+gt
+not
+if-goto ENDIF18
+push constant 1000
+pop local 7
+label ENDIF18
+label ENDIF16
+push local 5
+pop local 2
+push local 4
+push local 5
+push local 7
+add
+call Move.msToStop 2
+pop local 6
+label ENDIF12
+push local 6
+push constant 99
+lt
+not
+if-goto ENDIF20
+push local 6
+call Board.wait 1
+pop temp 0
+push local 5
+pop static 10
+push constant 24581
+pop pointer 1
+push that 0
+push local 0
+sub
+pop static 11
+call Move.rest 0
+pop temp 0
+push constant 0
+return
+label ENDIF20
+push local 3
+not
+if-goto ELSE21
+push local 5
+push constant 400
+lt
+not
+if-goto ENDIF24
+push constant 0
+pop local 3
+push static 19
+push constant 1
+add
+pop static 19
+label ENDIF24
+goto ENDIF22
+label ELSE21
+push static 8
+push constant 0
+gt
+not
+if-goto SC29
+push local 5
+push constant 1000
+gt
+goto SCEND30
+label SC29
+push constant 0
+label SCEND30
+not
+if-goto SC27
+push constant 24581
+pop pointer 1
+push that 0
+push local 0
+sub
+push constant 140
+gt
+goto SCEND28
+label SC27
+push constant 0
+label SCEND28
+not
+if-goto ENDIF26
+push constant 0
+not
+pop local 3
+label ENDIF26
+label ENDIF22
+push static 4
+pop local 8
+push local 3
+not
+if-goto ENDIF32
+push static 8
+pop local 8
+label ENDIF32
+push local 1
+not
+not
+if-goto ENDIF34
+push local 8
+neg
+pop local 8
+label ENDIF34
+push local 8
+call Robot.turn 1
+pop temp 0
+push static 2
+push constant 1
+add
+pop static 2
+goto WHILE3
+label WEND4
+push constant 0
+return
+function Move.stand 3
+push constant 24581
+pop pointer 1
+push that 0
+pop local 0
+push constant 0
+pop local 1
+label WHILE1
+push local 1
+push constant 10
+lt
+if-goto SC3
+push constant 24581
+pop pointer 1
+push that 0
+push local 0
+sub
+push constant 300
+lt
+goto SCEND4
+label SC3
+push constant 0
+not
+label SCEND4
+not
+if-goto WEND2
+push constant 24581
+pop pointer 1
+push that 0
+push local 0
+sub
+push constant 1500
+gt
+not
+if-goto ENDIF6
+push constant 0
+return
+label ENDIF6
+push constant 0
+call Robot.forward 1
+pop temp 0
+push static 2
+push constant 1
+add
+pop static 2
+call Move.period 0
+not
+not
+if-goto ENDIF8
+push constant 0
+return
+label ENDIF8
+call Robot.gz 0
+pop local 2
+push local 1
+push constant 1
+add
+pop local 1
+push local 2
+push constant 15
+gt
+if-goto SC11
+push local 2
+push constant 15
+neg
+lt
+goto SCEND12
+label SC11
+push constant 0
+not
+label SCEND12
+not
+if-goto ENDIF10
+push constant 0
+pop local 1
+label ENDIF10
+goto WHILE1
+label WEND2
+push constant 0
+not
+return
+function Move.pulse 3
+push constant 1
+pop local 0
+push static 18
+pop local 1
+push argument 1
+not
+not
+if-goto ENDIF2
+push constant 1
+neg
+pop local 0
+push local 1
+neg
+pop local 1
+label ENDIF2
+push static 11
+push argument 0
+add
+pop static 11
+push argument 2
+not
+if-goto ELSE3
+push local 1
+push constant 0
+call Robot.drive 2
+pop temp 0
+goto ENDIF4
+label ELSE3
+push constant 0
+pop local 2
+label WHILE5
+push local 2
+push constant 6
+lt
+not
+if-goto WEND6
+push local 0
+call Robot.turn 1
+pop temp 0
+call Move.period 0
+not
+not
+if-goto ENDIF8
+push constant 0
+return
+label ENDIF8
+push local 2
+push constant 1
+add
+pop local 2
+goto WHILE5
+label WEND6
+push static 11
+push constant 120
+add
+pop static 11
+push local 1
+call Robot.turn 1
+pop temp 0
+label ENDIF4
+push argument 0
+call Board.wait 1
+pop temp 0
+push constant 0
+call Robot.forward 1
+pop temp 0
+push static 2
+push constant 8
+add
+pop static 2
+push constant 0
+return
+function Move.ratio 1
+push constant 0
+pop local 0
+label WHILE1
+push argument 0
+push argument 1
+lt
+not
+not
+if-goto SC3
+push local 0
+push argument 2
+lt
+goto SCEND4
+label SC3
+push constant 0
+label SCEND4
+not
+if-goto WEND2
+push argument 0
+push argument 1
+sub
+pop argument 0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE1
+label WEND2
+push local 0
+return
+function Move.coarseYaw 0
+push static 16
+return
+function Move.pulses 0
+push static 14
+return
+function Move.endMark 0
+push static 15
+return
+function Move.setPulseBase 0
+push argument 0
+pop static 13
+push constant 0
+return
+function Move.setTrim 0
+push argument 0
+pop static 12
+push constant 0
+return
+function Move.trim 10
+push constant 0
+pop local 0
+push constant 0
+pop local 1
+push constant 0
+pop local 2
+push constant 0
+pop local 3
+push constant 6
+pop local 4
+push static 12
+push constant 2
+eq
+not
+if-goto ENDIF2
+push constant 3
+pop local 4
+label ENDIF2
+push constant 0
+pop static 14
+label WHILE3
+push constant 0
+not
+not
+if-goto WEND4
+push constant 83
+pop static 15
+push static 0
+push constant 0
+gt
+if-goto SC7
+call Move.stand 0
+not
+goto SCEND8
+label SC7
+push constant 0
+not
+label SCEND8
+not
+if-goto ENDIF6
+push constant 0
+return
+label ENDIF6
+call Robot.yaw 0
+pop local 5
+push argument 0
+push local 5
+sub
+pop local 6
+push local 6
+push constant 0
+gt
+pop local 7
+push local 7
+not
+not
+if-goto ENDIF10
+push local 6
+neg
+pop local 6
+label ENDIF10
+push static 14
+push constant 0
+eq
+not
+if-goto ELSE11
+push local 5
+pop static 16
+goto ENDIF12
+label ELSE11
+push local 5
+push local 3
+sub
+pop local 8
+push local 1
+not
+not
+if-goto ENDIF14
+push local 8
+neg
+pop local 8
+label ENDIF14
+push local 8
+push constant 5
+lt
+not
+if-goto ELSE15
+push static 13
+push constant 8
+add
+pop static 13
+goto ENDIF16
+label ELSE15
+push local 8
+push local 2
+gt
+not
+if-goto ELSE17
+push static 13
+push local 8
+push local 2
+sub
+push local 4
+push local 4
+add
+push constant 10
+call Move.ratio 3
+sub
+pop static 13
+goto ENDIF18
+label ELSE17
+push static 13
+push local 2
+push local 8
+sub
+push local 4
+push local 4
+add
+push constant 10
+call Move.ratio 3
+add
+pop static 13
+label ENDIF18
+label ENDIF16
+push static 13
+push constant 60
+gt
+not
+if-goto ELSE19
+push constant 60
+pop static 13
+goto ENDIF20
+label ELSE19
+push static 13
+push constant 20
+neg
+lt
+not
+if-goto ENDIF22
+push constant 20
+neg
+pop static 13
+label ENDIF22
+label ENDIF20
+push local 7
+push local 1
+eq
+not
+not
+if-goto ENDIF24
+push local 0
+push constant 1
+add
+pop local 0
+label ENDIF24
+label ENDIF12
+push constant 61
+pop static 15
+push local 6
+push argument 1
+gt
+not
+not
+if-goto ENDIF26
+push constant 0
+return
+label ENDIF26
+push constant 45
+pop static 15
+push static 12
+push constant 0
+eq
+not
+if-goto ENDIF28
+push constant 0
+return
+label ENDIF28
+push constant 78
+pop static 15
+push static 14
+push constant 5
+eq
+not
+if-goto ENDIF30
+push constant 0
+return
+label ENDIF30
+push constant 79
+pop static 15
+push local 0
+push constant 2
+eq
+not
+if-goto ENDIF32
+push constant 0
+return
+label ENDIF32
+push constant 84
+pop static 15
+push static 11
+push constant 1690
+gt
+if-goto SC35
+push constant 24581
+pop pointer 1
+push that 0
+push argument 2
+sub
+push constant 4200
+gt
+goto SCEND36
+label SC35
+push constant 0
+not
+label SCEND36
+not
+if-goto ENDIF34
+push constant 0
+return
+label ENDIF34
+push local 6
+pop local 2
+push local 5
+pop local 3
+push local 7
+pop local 1
+push static 13
+push local 6
+push local 4
+push constant 90
+call Move.ratio 3
+add
+pop local 9
+push local 9
+push constant 3
+lt
+not
+if-goto ELSE37
+push constant 3
+pop local 9
+goto ENDIF38
+label ELSE37
+push local 9
+push constant 90
+gt
+not
+if-goto ENDIF40
+push constant 90
+pop local 9
+label ENDIF40
+label ENDIF38
+push local 9
+push constant 60
+gt
+not
+if-goto SC43
+push static 12
+push constant 1
+eq
+goto SCEND44
+label SC43
+push constant 0
+label SCEND44
+not
+if-goto ENDIF42
+push constant 60
+pop local 9
+label ENDIF42
+push static 14
+push constant 1
+add
+pop static 14
+push local 9
+push local 7
+push static 12
+push constant 2
+eq
+call Move.pulse 3
+pop temp 0
+goto WHILE3
+label WEND4
+push constant 0
+return
+function Move.rest 2
+push static 3
+push constant 1
+add
+pop static 3
+push static 3
+pop local 0
+push constant 0
+pop local 1
+label WHILE1
+push local 1
+push constant 8
+lt
+not
+if-goto WEND2
+push local 0
+push local 0
+add
+pop local 0
+push local 1
+push constant 1
+add
+pop local 1
+goto WHILE1
+label WEND2
+push constant 24577
+push local 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+call Robot.forward 1
+pop temp 0
+push static 2
+push constant 1
+add
+pop static 2
+push constant 0
+return
+function Move.end 0
+push static 0
+push constant 0
+eq
+not
+if-goto ENDIF2
+push constant 1
+pop static 0
+call Robot.stop 0
+pop temp 0
+call Robot.stop 0
+pop temp 0
+push static 2
+push constant 2
+add
+pop static 2
+push constant 3
+call Move.showPhase 1
+pop temp 0
+push constant 24611
+push constant 7
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 20037
+pop that 0
+push constant 8260
+pop that 0
+push static 0
+call Move.reasonName 1
+pop temp 0
+label ENDIF2
+push constant 200
+call Board.wait 1
+pop temp 0
+call Robot.refresh 0
+pop temp 0
+call Robot.yaw 0
+pop static 1
+push constant 24579
+push static 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24577
+push static 0
+push constant 16384
+or
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return

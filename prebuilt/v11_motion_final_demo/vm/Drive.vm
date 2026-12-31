@@ -1,0 +1,251 @@
+function Drive.__init 0
+push constant 1
+neg
+pop static 1
+push constant 0
+return
+function Drive.setHold 0
+push argument 0
+pop static 1
+push constant 0
+return
+function Drive.maxSwing 0
+push static 2
+return
+function Drive.wait 0
+label WHILE1
+push argument 0
+push constant 0
+gt
+not
+if-goto SC3
+call Move.failed 0
+not
+goto SCEND4
+label SC3
+push constant 0
+label SCEND4
+not
+if-goto WEND2
+push argument 1
+call Robot.forward 1
+pop temp 0
+call Move.period 0
+not
+not
+if-goto ENDIF6
+push constant 0
+return
+label ENDIF6
+push argument 0
+push constant 1
+sub
+pop argument 0
+goto WHILE1
+label WEND2
+push constant 0
+return
+function Drive.go 6
+push constant 0
+pop static 2
+push argument 0
+push constant 1500
+gt
+not
+if-goto ENDIF2
+push constant 1500
+pop argument 0
+label ENDIF2
+push constant 6
+push constant 1
+call Drive.wait 2
+pop temp 0
+push constant 24581
+pop pointer 1
+push that 0
+pop local 0
+label WHILE3
+call Move.failed 0
+not
+not
+if-goto WEND4
+push constant 24581
+pop pointer 1
+push that 0
+push local 0
+sub
+pop local 1
+push argument 1
+call Robot.yaw 0
+sub
+pop local 2
+push local 2
+pop local 3
+push local 2
+push constant 0
+lt
+not
+if-goto ENDIF6
+push local 2
+neg
+pop local 3
+label ENDIF6
+push local 3
+push static 2
+gt
+not
+if-goto ENDIF8
+push local 3
+pop static 2
+label ENDIF8
+push local 3
+push constant 300
+gt
+not
+if-goto ENDIF10
+push constant 8
+call Move.fail 1
+pop temp 0
+push constant 7
+call Out.clearRow 1
+pop temp 0
+push constant 24612
+pop pointer 1
+push constant 21587
+pop that 0
+push constant 20559
+pop that 0
+push constant 8250
+pop that 0
+push constant 17999
+pop that 0
+push constant 8262
+pop that 0
+push constant 20291
+pop that 0
+push constant 21077
+pop that 0
+push constant 17747
+pop that 0
+push constant 0
+return
+label ENDIF10
+push argument 2
+pop local 4
+push local 1
+push constant 100
+lt
+not
+if-goto ENDIF12
+push constant 160
+pop local 4
+label ENDIF12
+push constant 0
+pop local 5
+push static 1
+not
+if-goto ENDIF14
+push static 0
+push local 2
+push constant 16
+call Drive.clamp 2
+add
+push constant 320
+call Drive.clamp 2
+pop static 0
+push local 2
+call Robot.gz 0
+push constant 8
+call Drive.part 2
+sub
+push constant 4
+call Drive.part 2
+push static 0
+push constant 16
+call Drive.part 2
+add
+push constant 35
+call Drive.clamp 2
+pop local 5
+label ENDIF14
+push local 4
+push local 5
+add
+push constant 160
+call Drive.clamp 2
+push local 4
+push local 5
+sub
+push constant 160
+call Drive.clamp 2
+call Robot.drive 2
+pop temp 0
+push argument 0
+push local 1
+sub
+push constant 20
+gt
+not
+not
+if-goto ENDIF16
+push argument 0
+push local 1
+sub
+call Board.wait 1
+pop temp 0
+call Move.rest 0
+pop temp 0
+push constant 0
+return
+label ENDIF16
+call Move.period 0
+not
+not
+if-goto ENDIF18
+push constant 0
+return
+label ENDIF18
+goto WHILE3
+label WEND4
+push constant 0
+return
+function Drive.clamp 0
+push argument 0
+push argument 1
+gt
+not
+if-goto ENDIF2
+push argument 1
+return
+label ENDIF2
+push argument 0
+push argument 1
+neg
+lt
+not
+if-goto ENDIF4
+push argument 1
+neg
+return
+label ENDIF4
+push argument 0
+return
+function Drive.part 0
+push argument 0
+push constant 0
+lt
+not
+if-goto ENDIF2
+push argument 0
+neg
+push argument 1
+push constant 99
+call Move.ratio 3
+neg
+return
+label ENDIF2
+push argument 0
+push argument 1
+push constant 99
+call Move.ratio 3
+return

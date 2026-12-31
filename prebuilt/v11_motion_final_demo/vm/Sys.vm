@@ -1,0 +1,11 @@
+function Sys.init 0
+call final_demo.__init 0
+pop temp 0
+call Drive.__init 0
+pop temp 0
+call Move.__init 0
+pop temp 0
+call final_demo.main 0
+pop temp 0
+label HALT
+goto HALT

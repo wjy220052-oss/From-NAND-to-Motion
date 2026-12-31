@@ -1,0 +1,8 @@
+PROPOSED protocol v0.1 — generated reference bytes, not on-wire measurements.
+CRC-8/SMBUS, poly07 init00 xorout00 no reflection, CRC(123456789)=F4.
+STOP: A5 5A 01 01 00 00 00 00 00 F6
+ARM: A5 5A 01 02 03 00 00 00 00 2B
+ZERO: A5 5A 01 03 02 00 00 00 00 60
+DRIVE +160,-160 (bench candidate only): A5 5A 01 04 01 A0 00 60 FF E0
+STOP: A5 5A 01 05 00 00 00 00 00 52
+Telemetry example (ACK4, flags0x5F, yaw90.0deg, gz -12.5dps, sample100, fault0): 5A A5 81 04 5F 84 03 83 FF 64 00 00 07

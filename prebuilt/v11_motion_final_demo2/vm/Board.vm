@@ -1,0 +1,25 @@
+function Board.switches 0
+push constant 24578
+pop pointer 1
+push that 0
+return
+function Board.millis 0
+push constant 24581
+pop pointer 1
+push that 0
+return
+function Board.wait 1
+call Board.millis 0
+pop local 0
+label WHILE1
+call Board.millis 0
+push local 0
+sub
+push argument 0
+lt
+not
+if-goto WEND2
+goto WHILE1
+label WEND2
+push constant 0
+return

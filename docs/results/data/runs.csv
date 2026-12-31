@@ -1,0 +1,20 @@
+session,label,run_id,program,steps_seen,result,frames,fps,travel_direction_deg,enlargement,end_offset_mm,start_end_gap_mm
+A,SQ1,01000010-1,square,FRFRFRFR,complete,485,30,182.8582,1.1704,,19.5854
+A,SQ2,01000010-2,square,FRFRFRFR,complete,492,30,177.7257,1.1733,,31.0233
+A,SQ3,01000010-3,square,FRFRFRFR,complete,496,30,178.7336,1.1657,,41.8598
+A,N1,01000001-1,letter N (135 deg turns),FRFLF,complete,333,30,99.0437,1.174,45.101,
+A,N2,01000001-2,letter N (135 deg turns),FRFLF,complete,331,30,99.1559,1.1741,23.5435,
+A,N3,01000001-3,letter N (135 deg turns),FRFLF,complete,329,30,98.6316,1.1732,33.7081,
+A,T1,01000011-1,two 135 deg turns,RL,complete,217,30,182.334,1.1688,,
+A,T2,01000011-2,two 135 deg turns,RL,complete,218,30,180.9493,1.1703,,
+A,T3,01000011-3,two 135 deg turns,RL,complete,162,30,179.6483,1.1697,,
+A,L1,01001010-1,"single leg, heading hold off (from the file name)",F,complete,78,30,186.2896,1.1671,,
+A,L2,01001010-2,"single leg, heading hold off (from the file name)",F,complete,110,30,182.4231,1.1693,,
+A,L3,01001010-3,"single leg, heading hold off (from the file name)",F,complete,102,30,181.7218,1.1675,,
+B,X1,E1failed-1,unknown: only the first leg ran,F,OFF_COURSE,144,30,188.2575,1.1588,,
+B,X2,E2failed-1,letter N (135 deg turns),FRF,OFF_COURSE,249,30,193.4552,1.156,,
+B,X3,E3halted-1,letter N (135 deg turns),FR,ESP32_MOTION_LIMIT,91,30,190.2502,1.162,,
+C,SQ4,B2square-1,square,FRFRFRFR,complete,444,30,-82.766,1.1671,,63.9064
+C,NS1,B2splitN-1,letter N (90 + 45 deg turns),FRRFLLF,complete,381,30,-80.2315,1.171,37.0492,
+C,NS2,B2splitN-2,letter N (90 + 45 deg turns),FRRFLLF,complete,388,30,-78.1968,1.1664,66.1145,
+C,X4,B2failed-1,unknown: only the first leg ran,F,OFF_COURSE,149,30,-84.2392,1.1672,,

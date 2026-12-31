@@ -1,0 +1,354 @@
+// =====================================================================
+// h05_wheel_test.asm - H05 WHEEL-LIFTED test. Six short stages, each needs a
+// fresh local authorisation (long-press BOOT on the robot, release) because
+// every stage ends with STOP, and STOP disarms the ESP32.
+//
+//   stage 1: M1 +SPEED      stage 2: M1 -SPEED
+//   stage 3: M2 +SPEED      stage 4: M2 -SPEED
+//   stage 5: turn CCW (spec wheel signs)   stage 6: turn CW
+// Each stage: DRIVE refreshed every 20 ms for STAGE_MS, then STOP.
+// Display: SEG 0A0n = waiting for authorisation for stage n
+//          SEG 0E0n = ESP fault latched before stage n (long-press BOOT -> CLEAR_FAULT)
+//          SEG 000n = stage n running;  SEG 0D0E = all done
+//          LED[n-1] = stage n completed
+// Symbols: SPEED, STAGE_MS, M1_CCW_NEG, M2_CCW_NEG (tools/robot_build.py --wheel-test)
+// =====================================================================
+    @LED
+    M=0
+    @stage
+    M=1
+(NEXTSTAGE)
+    @stage
+    D=M
+    @7
+    D=D-A
+    @ALLDONE
+    D;JEQ
+    // ---- choose m1/m2 for this stage ----
+    @s1
+    M=0
+    @s2
+    M=0
+    @stage
+    D=M
+    @ST1
+    D=D-1
+    D;JEQ
+    @stage
+    D=M
+    @2
+    D=D-A
+    @ST2
+    D;JEQ
+    @stage
+    D=M
+    @3
+    D=D-A
+    @ST3
+    D;JEQ
+    @stage
+    D=M
+    @4
+    D=D-A
+    @ST4
+    D;JEQ
+    @stage
+    D=M
+    @5
+    D=D-A
+    @ST5
+    D;JEQ
+    // stage 6: CW = negated CCW signs
+    @SPEED
+    D=A
+    @s1
+    M=D
+    @s2
+    M=D
+    @M1_CCW_NEG
+    D=A
+    @ST6A
+    D;JNE
+    @s1
+    M=-M
+(ST6A)
+    @M2_CCW_NEG
+    D=A
+    @CHOSEN
+    D;JNE
+    @s2
+    M=-M
+    @CHOSEN
+    0;JMP
+(ST1)
+    @SPEED
+    D=A
+    @s1
+    M=D
+    @CHOSEN
+    0;JMP
+(ST2)
+    @SPEED
+    D=-A
+    @s1
+    M=D
+    @CHOSEN
+    0;JMP
+(ST3)
+    @SPEED
+    D=A
+    @s2
+    M=D
+    @CHOSEN
+    0;JMP
+(ST4)
+    @SPEED
+    D=-A
+    @s2
+    M=D
+    @CHOSEN
+    0;JMP
+(ST5)
+    @SPEED
+    D=A
+    @s1
+    M=D
+    @s2
+    M=D
+    @M1_CCW_NEG
+    D=A
+    @ST5A
+    D;JEQ
+    @s1
+    M=-M
+(ST5A)
+    @M2_CCW_NEG
+    D=A
+    @CHOSEN
+    D;JEQ
+    @s2
+    M=-M
+(CHOSEN)
+    // ---- wait for authorisation: ARM (or CLEAR_FAULT if a fault is latched) every 300 ms ----
+(WAITARM)
+    @ROBOT_SNAP
+    M=1
+    @ROBOT_FLAGS
+    D=M
+    @FL_ARMED
+    D=D&A
+    @ARMED
+    D;JNE
+    @ROBOT_FLAGS
+    D=M
+    @FL_FAULT_LATCHED
+    D=D&A
+    @NOFAULT
+    D;JEQ
+    @3584             // 0E00 + stage
+    D=A
+    @stage
+    D=D+M
+    @SEG
+    M=D
+    @OP_CLEAR_FAULT
+    D=A
+    @cop
+    M=D
+    @DOSEND
+    0;JMP
+(NOFAULT)
+    @2560             // 0A00 + stage
+    D=A
+    @stage
+    D=D+M
+    @SEG
+    M=D
+    @OP_ARM
+    D=A
+    @cop
+    M=D
+(DOSEND)
+    @cm1
+    M=0
+    @cm2
+    M=0
+    @WA_SENT
+    D=A
+    @sret
+    M=D
+    @SEND
+    0;JMP
+(WA_SENT)
+    @300
+    D=A
+    @wms
+    M=D
+    @WA_WAITED
+    D=A
+    @wret
+    M=D
+    @WAITMS
+    0;JMP
+(WA_WAITED)
+    @WAITARM
+    0;JMP
+(ARMED)
+    // ---- run the stage ----
+    @stage
+    D=M
+    @SEG
+    M=D
+    @TICK
+    D=M
+    @tstart
+    M=D
+(RUNLOOP)
+    @TICK
+    D=M
+    @tstart
+    D=D-M
+    @STAGE_MS
+    D=D-A
+    @STAGEEND
+    D;JGE
+    @OP_DRIVE
+    D=A
+    @cop
+    M=D
+    @s1
+    D=M
+    @cm1
+    M=D
+    @s2
+    D=M
+    @cm2
+    M=D
+    @RL_SENT
+    D=A
+    @sret
+    M=D
+    @SEND
+    0;JMP
+(RL_SENT)
+    @20
+    D=A
+    @wms
+    M=D
+    @RL_WAITED
+    D=A
+    @wret
+    M=D
+    @WAITMS
+    0;JMP
+(RL_WAITED)
+    @RUNLOOP
+    0;JMP
+(STAGEEND)
+    @OP_STOP
+    D=A
+    @cop
+    M=D
+    @cm1
+    M=0
+    @cm2
+    M=0
+    @SE_SENT
+    D=A
+    @sret
+    M=D
+    @SEND
+    0;JMP
+(SE_SENT)
+    // LED |= 1 << (stage-1)
+    @stage
+    D=M
+    @k
+    M=D
+    @1
+    D=A
+    @bit
+    M=D
+(SHL)
+    @k
+    MD=M-1
+    @SHLDONE
+    D;JEQ
+    @bit
+    D=M
+    M=D+M
+    @SHL
+    0;JMP
+(SHLDONE)
+    @bit
+    D=M
+    @LED
+    M=D|M
+    @500
+    D=A
+    @wms
+    M=D
+    @SE_WAITED
+    D=A
+    @wret
+    M=D
+    @WAITMS
+    0;JMP
+(SE_WAITED)
+    @stage
+    M=M+1
+    @NEXTSTAGE
+    0;JMP
+(ALLDONE)
+    @3342             // 0D0E
+    D=A
+    @SEG
+    M=D
+(HALT)
+    @HALT
+    0;JMP
+
+// SEND: wait TX idle, write cop/cm1/cm2, ring the doorbell; return to sret
+(SEND)
+    @ROBOT_STATUS
+    D=M
+    @ST_TX_BUSY
+    D=D&A
+    @SEND
+    D;JNE
+    @cop
+    D=M
+    @ROBOT_OP
+    M=D
+    @cm1
+    D=M
+    @ROBOT_M1
+    M=D
+    @cm2
+    D=M
+    @ROBOT_M2
+    M=D
+    @ROBOT_SEND
+    M=1
+    @sret
+    A=M
+    0;JMP
+
+// WAITMS: busy-wait wms ms; return to wret
+(WAITMS)
+    @TICK
+    D=M
+    @wt0
+    M=D
+(WAITMS_L)
+    @TICK
+    D=M
+    @wt0
+    D=D-M
+    @wms
+    D=D-M
+    @WAITMS_L
+    D;JLT
+    @wret
+    A=M
+    0;JMP

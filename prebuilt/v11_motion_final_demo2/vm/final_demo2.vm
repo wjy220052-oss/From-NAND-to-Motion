@@ -1,0 +1,886 @@
+function final_demo2.__init 0
+push constant 140
+pop static 3
+push constant 600
+pop static 4
+push constant 848
+pop static 5
+push constant 120
+pop static 6
+push constant 0
+return
+function final_demo2.letterN 0
+push static 4
+call final_demo2.forward 1
+pop temp 0
+push constant 1
+neg
+push constant 1350
+call final_demo2.turn 2
+pop temp 0
+push static 5
+call final_demo2.forward 1
+pop temp 0
+push constant 1
+push constant 1350
+call final_demo2.turn 2
+pop temp 0
+push static 4
+call final_demo2.forward 1
+pop temp 0
+push constant 0
+return
+function final_demo2.square 1
+push constant 0
+pop local 0
+label WHILE1
+push local 0
+push constant 4
+lt
+not
+if-goto WEND2
+push static 4
+call final_demo2.forward 1
+pop temp 0
+push constant 1
+neg
+push constant 900
+call final_demo2.turn 2
+pop temp 0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE1
+label WEND2
+push constant 0
+return
+function final_demo2.letterNsafe 0
+push static 4
+call final_demo2.forward 1
+pop temp 0
+push constant 1
+neg
+push constant 900
+call final_demo2.turn 2
+pop temp 0
+push constant 1
+neg
+push constant 450
+call final_demo2.turn 2
+pop temp 0
+push static 5
+call final_demo2.forward 1
+pop temp 0
+push constant 1
+push constant 900
+call final_demo2.turn 2
+pop temp 0
+push constant 1
+push constant 450
+call final_demo2.turn 2
+pop temp 0
+push static 4
+call final_demo2.forward 1
+pop temp 0
+push constant 0
+return
+function final_demo2.forward 1
+call Board.millis 0
+pop local 0
+push argument 0
+push static 2
+push static 6
+call Drive2.go 3
+pop temp 0
+push constant 25
+push constant 0
+call Drive2.wait 2
+pop temp 0
+push constant 70
+push local 0
+push constant 126
+call Drive2.maxSwing 0
+call final_demo2.record 4
+pop temp 0
+push constant 0
+return
+function final_demo2.turn 3
+call Move.failed 0
+not
+if-goto ENDIF2
+push constant 0
+return
+label ENDIF2
+call Board.millis 0
+pop local 0
+push constant 27
+pop local 1
+push constant 76
+pop local 2
+push argument 1
+push constant 450
+eq
+not
+if-goto ENDIF4
+push constant 20
+pop local 1
+label ENDIF4
+push argument 0
+push constant 0
+lt
+not
+if-goto ENDIF6
+push argument 1
+neg
+pop argument 1
+push constant 82
+pop local 2
+label ENDIF6
+push static 2
+push argument 1
+add
+pop static 2
+push static 2
+call Move.turn 1
+pop temp 0
+push static 2
+push local 1
+push local 0
+call Move.trim 3
+pop temp 0
+push local 2
+push local 0
+call Move.endMark 0
+call Move.pulses 0
+call final_demo2.record 4
+pop temp 0
+call Move.failed 0
+not
+not
+if-goto ENDIF8
+call Move.coarseYaw 0
+push static 2
+sub
+push argument 0
+call final_demo2.learn 2
+pop temp 0
+label ENDIF8
+push constant 0
+return
+function final_demo2.learn 1
+call Move.stopRate 0
+call Move.rate4 1
+pop local 0
+push local 0
+push constant 10
+lt
+not
+if-goto ENDIF2
+push constant 0
+return
+label ENDIF2
+push static 1
+push constant 1
+add
+pop static 1
+push static 1
+push constant 1
+gt
+not
+if-goto ENDIF4
+push local 0
+push local 0
+add
+pop local 0
+label ENDIF4
+push argument 1
+push constant 0
+lt
+not
+if-goto ENDIF6
+push argument 0
+neg
+pop argument 0
+label ENDIF6
+push argument 0
+push constant 0
+lt
+not
+if-goto ELSE7
+push static 3
+push argument 0
+neg
+push constant 25
+call Move.mul8 2
+push local 0
+push constant 60
+call Move.ratio 3
+sub
+pop static 3
+goto ENDIF8
+label ELSE7
+push static 3
+push argument 0
+push constant 25
+call Move.mul8 2
+push local 0
+push constant 60
+call Move.ratio 3
+add
+pop static 3
+label ENDIF8
+push static 3
+push constant 40
+lt
+not
+if-goto ELSE9
+push constant 40
+pop static 3
+goto ENDIF10
+label ELSE9
+push static 3
+push constant 190
+gt
+not
+if-goto ENDIF12
+push constant 190
+pop static 3
+label ENDIF12
+label ENDIF10
+push static 3
+call Move.setPredict 1
+pop temp 0
+push constant 0
+return
+function final_demo2.record 1
+call Move.failed 0
+not
+if-goto ENDIF2
+push constant 0
+return
+label ENDIF2
+push static 0
+call final_demo2.at 1
+pop local 0
+push local 0
+push argument 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push constant 1
+add
+push static 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push constant 2
+add
+call Robot.yaw 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push constant 3
+add
+call Board.millis 0
+push argument 1
+sub
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push constant 4
+add
+push argument 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push constant 5
+add
+push argument 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 5
+eq
+not
+if-goto ENDIF4
+push constant 5
+call final_demo2.page 1
+pop temp 0
+label ENDIF4
+push static 0
+push constant 1
+add
+pop static 0
+push static 0
+push constant 1
+sub
+call final_demo2.row 1
+pop temp 0
+push constant 0
+return
+function final_demo2.at 0
+push argument 0
+push argument 0
+add
+pop argument 0
+push argument 0
+push argument 0
+add
+pop argument 0
+push constant 8192
+push argument 0
+add
+push argument 0
+add
+return
+function final_demo2.tenths 1
+push argument 0
+push constant 10
+push constant 99
+call Move.ratio 3
+pop local 0
+push local 0
+call Out.num 1
+pop temp 0
+label WHILE1
+push argument 0
+push constant 10
+lt
+not
+not
+if-goto WEND2
+push argument 0
+push constant 10
+sub
+pop argument 0
+goto WHILE1
+label WEND2
+push constant 24609
+pop pointer 1
+push constant 46
+pop that 0
+push argument 0
+call Out.num 1
+pop temp 0
+push constant 0
+return
+function final_demo2.row 3
+push argument 0
+call final_demo2.at 1
+pop local 0
+push argument 0
+push constant 2
+add
+pop local 1
+push argument 0
+push constant 4
+gt
+not
+if-goto ENDIF2
+push argument 0
+push constant 3
+sub
+pop local 1
+label ENDIF2
+push local 1
+call Out.clearRow 1
+pop temp 0
+push argument 0
+push constant 1
+add
+call Out.num 1
+pop temp 0
+push local 0
+pop pointer 1
+push that 0
+call Out.chr 1
+pop temp 0
+push local 0
+push constant 1
+add
+pop pointer 1
+push that 0
+pop local 2
+push local 2
+push constant 0
+lt
+not
+if-goto ELSE3
+push constant 24609
+pop pointer 1
+push constant 45
+pop that 0
+push local 2
+neg
+pop local 2
+goto ENDIF4
+label ELSE3
+push constant 24609
+pop pointer 1
+push constant 43
+pop that 0
+label ENDIF4
+push local 2
+push constant 10
+push constant 999
+call Move.ratio 3
+call Out.num 1
+pop temp 0
+push constant 24609
+pop pointer 1
+push constant 62
+pop that 0
+push local 0
+push constant 2
+add
+pop pointer 1
+push that 0
+call Out.dec1 1
+pop temp 0
+push constant 24609
+pop pointer 1
+push constant 32
+pop that 0
+push local 0
+push constant 3
+add
+pop pointer 1
+push that 0
+push constant 100
+push constant 99
+call Move.ratio 3
+call final_demo2.tenths 1
+pop temp 0
+push local 0
+push constant 4
+add
+pop pointer 1
+push that 0
+call Out.chr 1
+pop temp 0
+push local 0
+pop pointer 1
+push that 0
+push constant 70
+eq
+not
+if-goto ELSE5
+push local 0
+push constant 5
+add
+pop pointer 1
+push that 0
+call final_demo2.tenths 1
+pop temp 0
+goto ENDIF6
+label ELSE5
+push local 0
+push constant 5
+add
+pop pointer 1
+push that 0
+call Out.num 1
+pop temp 0
+label ENDIF6
+push constant 0
+return
+function final_demo2.page 1
+push constant 2
+pop local 0
+label WHILE1
+push local 0
+push constant 7
+lt
+not
+if-goto WEND2
+push local 0
+call Out.clearRow 1
+pop temp 0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE1
+label WEND2
+push argument 0
+pop local 0
+label WHILE3
+push local 0
+push static 0
+lt
+not
+if-goto SC5
+push local 0
+push argument 0
+push constant 5
+add
+lt
+goto SCEND6
+label SC5
+push constant 0
+label SCEND6
+not
+if-goto WEND4
+push local 0
+call final_demo2.row 1
+pop temp 0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE3
+label WEND4
+push constant 0
+return
+function final_demo2.header 0
+push constant 0
+call Out.clearRow 1
+pop temp 0
+push argument 0
+push constant 0
+eq
+not
+if-goto ELSE1
+push constant 24609
+pop pointer 1
+push constant 78
+pop that 0
+goto ENDIF2
+label ELSE1
+push argument 0
+push constant 1
+eq
+not
+if-goto ELSE3
+push constant 24609
+pop pointer 1
+push constant 81
+pop that 0
+goto ENDIF4
+label ELSE3
+push argument 0
+push constant 2
+eq
+not
+if-goto ELSE5
+push constant 24609
+pop pointer 1
+push constant 83
+pop that 0
+goto ENDIF6
+label ELSE5
+push argument 0
+push constant 3
+eq
+not
+if-goto ELSE7
+push constant 24609
+pop pointer 1
+push constant 86
+pop that 0
+goto ENDIF8
+label ELSE7
+push constant 24609
+pop pointer 1
+push constant 77
+pop that 0
+label ENDIF8
+label ENDIF6
+label ENDIF4
+label ENDIF2
+push argument 1
+not
+if-goto ELSE9
+push constant 24612
+pop pointer 1
+push constant 17451
+pop that 0
+goto ENDIF10
+label ELSE9
+push constant 24612
+pop pointer 1
+push constant 17453
+pop that 0
+label ENDIF10
+push static 6
+call Out.num 1
+pop temp 0
+push constant 24609
+pop pointer 1
+push constant 32
+pop that 0
+push static 4
+call Out.num 1
+pop temp 0
+push constant 24609
+pop pointer 1
+push constant 47
+pop that 0
+push static 5
+call Out.num 1
+pop temp 0
+push constant 24612
+pop pointer 1
+push constant 21536
+pop that 0
+push static 3
+call Out.num 1
+pop temp 0
+call Move.stopReason 0
+push constant 2
+lt
+not
+if-goto ENDIF12
+push constant 24608
+push constant 49
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 24612
+pop pointer 1
+push constant 17478
+pop that 0
+push constant 50
+pop that 0
+label ENDIF12
+push constant 0
+return
+function final_demo2.noProgram 0
+call Out.clear 0
+pop temp 0
+push constant 24612
+pop pointer 1
+push constant 20302
+pop that 0
+push constant 20512
+pop that 0
+push constant 20306
+pop that 0
+push constant 21063
+pop that 0
+push constant 19777
+pop that 0
+push constant 8250
+pop that 0
+push constant 22355
+pop that 0
+push constant 11570
+pop that 0
+push constant 48
+pop that 0
+push constant 0
+return
+function final_demo2.clearRun 0
+push constant 0
+pop static 0
+push constant 0
+pop static 1
+push constant 0
+pop static 2
+call Drive2.reset 0
+pop temp 0
+push constant 0
+call Move.setPulseBase 1
+pop temp 0
+push constant 0
+return
+function final_demo2.main 4
+call final_demo2.clearRun 0
+pop temp 0
+call Board.switches 0
+push constant 7
+and
+push constant 4
+gt
+not
+if-goto ENDIF2
+call final_demo2.noProgram 0
+pop temp 0
+push constant 0
+return
+label ENDIF2
+push constant 160
+call Move.setTurnSpeed 1
+pop temp 0
+push constant 0
+call Move.setLead 1
+pop temp 0
+push static 3
+call Move.setPredict 1
+pop temp 0
+push constant 1
+call Move.setTrim 1
+pop temp 0
+push constant 120
+call Move.setCruise 1
+pop temp 0
+call Move.start 0
+pop temp 0
+call Board.switches 0
+pop local 0
+push local 0
+push constant 7
+and
+pop local 1
+push local 0
+push constant 8
+and
+push constant 0
+eq
+pop local 2
+push local 1
+push constant 4
+gt
+not
+if-goto ENDIF4
+call Robot.stop 0
+pop temp 0
+call Robot.stop 0
+pop temp 0
+call final_demo2.noProgram 0
+pop temp 0
+push constant 0
+return
+label ENDIF4
+push local 0
+push constant 112
+and
+pop local 3
+label WHILE5
+push local 3
+push constant 0
+gt
+not
+if-goto WEND6
+push local 3
+push constant 16
+sub
+pop local 3
+push static 4
+push constant 60
+add
+pop static 4
+push static 5
+push constant 85
+add
+pop static 5
+goto WHILE5
+label WEND6
+push local 0
+push constant 128
+and
+push constant 0
+gt
+not
+if-goto ENDIF8
+push constant 135
+pop static 6
+label ENDIF8
+push local 2
+call Drive2.setHold 1
+pop temp 0
+call Move.setQuiet 0
+pop temp 0
+push constant 0
+call final_demo2.page 1
+pop temp 0
+push local 1
+push local 2
+call final_demo2.header 2
+pop temp 0
+push constant 75
+push constant 0
+call Drive2.wait 2
+pop temp 0
+push local 1
+push constant 0
+eq
+not
+if-goto ELSE9
+call final_demo2.letterN 0
+pop temp 0
+goto ENDIF10
+label ELSE9
+push local 1
+push constant 1
+eq
+not
+if-goto ELSE11
+call final_demo2.square 0
+pop temp 0
+goto ENDIF12
+label ELSE11
+push local 1
+push constant 2
+eq
+not
+if-goto ELSE13
+push static 4
+call final_demo2.forward 1
+pop temp 0
+goto ENDIF14
+label ELSE13
+push local 1
+push constant 3
+eq
+not
+if-goto ELSE15
+push constant 1
+neg
+push constant 1350
+call final_demo2.turn 2
+pop temp 0
+push constant 1
+push constant 1350
+call final_demo2.turn 2
+pop temp 0
+goto ENDIF16
+label ELSE15
+call final_demo2.letterNsafe 0
+pop temp 0
+label ENDIF16
+label ENDIF14
+label ENDIF12
+label ENDIF10
+call Move.end 0
+pop temp 0
+push local 1
+push local 2
+call final_demo2.header 2
+pop temp 0
+label WHILE17
+push static 0
+push constant 5
+gt
+not
+if-goto WEND18
+push constant 0
+call final_demo2.page 1
+pop temp 0
+push constant 5000
+call Board.wait 1
+pop temp 0
+push constant 5
+call final_demo2.page 1
+pop temp 0
+push constant 5000
+call Board.wait 1
+pop temp 0
+goto WHILE17
+label WEND18
+push constant 0
+return

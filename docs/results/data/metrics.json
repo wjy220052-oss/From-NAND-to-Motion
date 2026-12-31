@@ -1,0 +1,626 @@
+{
+ "runs_recorded": {
+  "value": 19.0,
+  "unit": "runs",
+  "n": 19,
+  "selection": "all runs with a video"
+ },
+ "runs_complete": {
+  "value": 15.0,
+  "unit": "runs",
+  "n": 19,
+  "selection": "status lights and display in the video"
+ },
+ "runs_OFF_COURSE": {
+  "value": 3.0,
+  "unit": "runs",
+  "n": 19,
+  "selection": "status lights and display in the video"
+ },
+ "runs_ESP32_MOTION_LIMIT": {
+  "value": 1.0,
+  "unit": "runs",
+  "n": 19,
+  "selection": "status lights and display in the video"
+ },
+ "turns_not_finished": {
+  "value": 1.0,
+  "unit": "turns",
+  "n": 38,
+  "selection": "X3 step 2, stopped by the ESP32; excluded from all turning errors"
+ },
+ "turn_coarse_error_mean_abs": {
+  "value": 4.452,
+  "unit": "deg",
+  "n": 37,
+  "selection": "all finished turns"
+ },
+ "turn_coarse_error_max_abs": {
+  "value": 10.305,
+  "unit": "deg",
+  "n": 37,
+  "selection": "all finished turns"
+ },
+ "turn_coarse_error_mean": {
+  "value": 0.478,
+  "unit": "deg",
+  "n": 37,
+  "selection": "all finished turns"
+ },
+ "turn_coarse_error_sd": {
+  "value": 5.334,
+  "unit": "deg",
+  "n": 37,
+  "selection": "all finished turns"
+ },
+ "turn_final_error_mean_abs": {
+  "value": 1.738,
+  "unit": "deg",
+  "n": 37,
+  "selection": "all finished turns"
+ },
+ "turn_final_error_max_abs": {
+  "value": 5.327,
+  "unit": "deg",
+  "n": 37,
+  "selection": "all finished turns"
+ },
+ "turn_final_error_mean": {
+  "value": -0.505,
+  "unit": "deg",
+  "n": 37,
+  "selection": "all finished turns"
+ },
+ "turn_final_error_sd": {
+  "value": 2.105,
+  "unit": "deg",
+  "n": 37,
+  "selection": "all finished turns"
+ },
+ "first_turn_coarse_error_mean_abs": {
+  "value": 6.416,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns, first turn of a run = True"
+ },
+ "first_turn_coarse_error_max_abs": {
+  "value": 10.305,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns, first turn of a run = True"
+ },
+ "first_turn_coarse_error_mean": {
+  "value": 6.416,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns, first turn of a run = True"
+ },
+ "first_turn_coarse_error_sd": {
+  "value": 2.654,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns, first turn of a run = True"
+ },
+ "first_turn_final_error_mean_abs": {
+  "value": 1.454,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns, first turn of a run = True"
+ },
+ "first_turn_final_error_max_abs": {
+  "value": 5.327,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns, first turn of a run = True"
+ },
+ "first_turn_final_error_mean": {
+  "value": 1.245,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns, first turn of a run = True"
+ },
+ "first_turn_final_error_sd": {
+  "value": 1.524,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns, first turn of a run = True"
+ },
+ "later_turns_coarse_error_mean_abs": {
+  "value": 3.388,
+  "unit": "deg",
+  "n": 24,
+  "selection": "finished turns, first turn of a run = False"
+ },
+ "later_turns_coarse_error_max_abs": {
+  "value": 9.767,
+  "unit": "deg",
+  "n": 24,
+  "selection": "finished turns, first turn of a run = False"
+ },
+ "later_turns_coarse_error_mean": {
+  "value": -2.738,
+  "unit": "deg",
+  "n": 24,
+  "selection": "finished turns, first turn of a run = False"
+ },
+ "later_turns_coarse_error_sd": {
+  "value": 3.183,
+  "unit": "deg",
+  "n": 24,
+  "selection": "finished turns, first turn of a run = False"
+ },
+ "later_turns_final_error_mean_abs": {
+  "value": 1.892,
+  "unit": "deg",
+  "n": 24,
+  "selection": "finished turns, first turn of a run = False"
+ },
+ "later_turns_final_error_max_abs": {
+  "value": 5.263,
+  "unit": "deg",
+  "n": 24,
+  "selection": "finished turns, first turn of a run = False"
+ },
+ "later_turns_final_error_mean": {
+  "value": -1.453,
+  "unit": "deg",
+  "n": 24,
+  "selection": "finished turns, first turn of a run = False"
+ },
+ "later_turns_final_error_sd": {
+  "value": 1.748,
+  "unit": "deg",
+  "n": 24,
+  "selection": "finished turns, first turn of a run = False"
+ },
+ "turn_45_coarse_error_mean_abs": {
+  "value": 0.704,
+  "unit": "deg",
+  "n": 4,
+  "selection": "finished turns of 45 deg, both directions"
+ },
+ "turn_45_coarse_error_max_abs": {
+  "value": 1.137,
+  "unit": "deg",
+  "n": 4,
+  "selection": "finished turns of 45 deg, both directions"
+ },
+ "turn_45_coarse_error_mean": {
+  "value": 0.528,
+  "unit": "deg",
+  "n": 4,
+  "selection": "finished turns of 45 deg, both directions"
+ },
+ "turn_45_coarse_error_sd": {
+  "value": 0.677,
+  "unit": "deg",
+  "n": 4,
+  "selection": "finished turns of 45 deg, both directions"
+ },
+ "turn_45_final_error_mean_abs": {
+  "value": 0.748,
+  "unit": "deg",
+  "n": 4,
+  "selection": "finished turns of 45 deg, both directions"
+ },
+ "turn_45_final_error_max_abs": {
+  "value": 1.125,
+  "unit": "deg",
+  "n": 4,
+  "selection": "finished turns of 45 deg, both directions"
+ },
+ "turn_45_final_error_mean": {
+  "value": 0.531,
+  "unit": "deg",
+  "n": 4,
+  "selection": "finished turns of 45 deg, both directions"
+ },
+ "turn_45_final_error_sd": {
+  "value": 0.728,
+  "unit": "deg",
+  "n": 4,
+  "selection": "finished turns of 45 deg, both directions"
+ },
+ "turn_90_coarse_error_mean_abs": {
+  "value": 4.355,
+  "unit": "deg",
+  "n": 20,
+  "selection": "finished turns of 90 deg, both directions"
+ },
+ "turn_90_coarse_error_max_abs": {
+  "value": 10.305,
+  "unit": "deg",
+  "n": 20,
+  "selection": "finished turns of 90 deg, both directions"
+ },
+ "turn_90_coarse_error_mean": {
+  "value": 0.542,
+  "unit": "deg",
+  "n": 20,
+  "selection": "finished turns of 90 deg, both directions"
+ },
+ "turn_90_coarse_error_sd": {
+  "value": 5.178,
+  "unit": "deg",
+  "n": 20,
+  "selection": "finished turns of 90 deg, both directions"
+ },
+ "turn_90_final_error_mean_abs": {
+  "value": 2.02,
+  "unit": "deg",
+  "n": 20,
+  "selection": "finished turns of 90 deg, both directions"
+ },
+ "turn_90_final_error_max_abs": {
+  "value": 5.263,
+  "unit": "deg",
+  "n": 20,
+  "selection": "finished turns of 90 deg, both directions"
+ },
+ "turn_90_final_error_mean": {
+  "value": -0.989,
+  "unit": "deg",
+  "n": 20,
+  "selection": "finished turns of 90 deg, both directions"
+ },
+ "turn_90_final_error_sd": {
+  "value": 2.182,
+  "unit": "deg",
+  "n": 20,
+  "selection": "finished turns of 90 deg, both directions"
+ },
+ "turn_135_coarse_error_mean_abs": {
+  "value": 5.755,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns of 135 deg, both directions"
+ },
+ "turn_135_coarse_error_max_abs": {
+  "value": 9.767,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns of 135 deg, both directions"
+ },
+ "turn_135_coarse_error_mean": {
+  "value": 0.364,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns of 135 deg, both directions"
+ },
+ "turn_135_coarse_error_sd": {
+  "value": 6.539,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns of 135 deg, both directions"
+ },
+ "turn_135_final_error_mean_abs": {
+  "value": 1.609,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns of 135 deg, both directions"
+ },
+ "turn_135_final_error_max_abs": {
+  "value": 5.327,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns of 135 deg, both directions"
+ },
+ "turn_135_final_error_mean": {
+  "value": -0.079,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns of 135 deg, both directions"
+ },
+ "turn_135_final_error_sd": {
+  "value": 2.162,
+  "unit": "deg",
+  "n": 13,
+  "selection": "finished turns of 135 deg, both directions"
+ },
+ "turn_pair_135_final_error_mean_abs": {
+  "value": 1.158,
+  "unit": "deg",
+  "n": 6,
+  "selection": "runs T1-T3 only (two 135 deg turns without straight legs)"
+ },
+ "turn_pair_135_final_error_max_abs": {
+  "value": 2.292,
+  "unit": "deg",
+  "n": 6,
+  "selection": "runs T1-T3 only (two 135 deg turns without straight legs)"
+ },
+ "turn_pair_135_final_error_mean": {
+  "value": -0.328,
+  "unit": "deg",
+  "n": 6,
+  "selection": "runs T1-T3 only (two 135 deg turns without straight legs)"
+ },
+ "turn_pair_135_final_error_sd": {
+  "value": 1.486,
+  "unit": "deg",
+  "n": 6,
+  "selection": "runs T1-T3 only (two 135 deg turns without straight legs)"
+ },
+ "hold_off_heading_error_mean_abs": {
+  "value": 9.876,
+  "unit": "deg",
+  "n": 3,
+  "selection": "first leg of L1-L3, session A"
+ },
+ "hold_off_heading_error_max_abs": {
+  "value": 12.164,
+  "unit": "deg",
+  "n": 3,
+  "selection": "first leg of L1-L3, session A"
+ },
+ "hold_off_heading_error_mean": {
+  "value": -9.876,
+  "unit": "deg",
+  "n": 3,
+  "selection": "first leg of L1-L3, session A"
+ },
+ "hold_off_heading_error_sd": {
+  "value": 2.787,
+  "unit": "deg",
+  "n": 3,
+  "selection": "first leg of L1-L3, session A"
+ },
+ "hold_off_sideways_mean_abs": {
+  "value": 17.45,
+  "unit": "mm",
+  "n": 3,
+  "selection": "first leg of L1-L3, session A"
+ },
+ "hold_off_length_mean": {
+  "value": 144.958,
+  "unit": "mm",
+  "n": 3,
+  "selection": "first leg of L1-L3, session A"
+ },
+ "hold_off_length_sd": {
+  "value": 11.486,
+  "unit": "mm",
+  "n": 3,
+  "selection": "first leg of L1-L3, session A"
+ },
+ "hold_on_A_heading_error_mean_abs": {
+  "value": 3.263,
+  "unit": "deg",
+  "n": 6,
+  "selection": "first leg of N1-N3 and SQ1-SQ3, session A"
+ },
+ "hold_on_A_heading_error_max_abs": {
+  "value": 8.433,
+  "unit": "deg",
+  "n": 6,
+  "selection": "first leg of N1-N3 and SQ1-SQ3, session A"
+ },
+ "hold_on_A_heading_error_mean": {
+  "value": -0.749,
+  "unit": "deg",
+  "n": 6,
+  "selection": "first leg of N1-N3 and SQ1-SQ3, session A"
+ },
+ "hold_on_A_heading_error_sd": {
+  "value": 4.375,
+  "unit": "deg",
+  "n": 6,
+  "selection": "first leg of N1-N3 and SQ1-SQ3, session A"
+ },
+ "hold_on_A_sideways_mean_abs": {
+  "value": 6.607,
+  "unit": "mm",
+  "n": 6,
+  "selection": "first leg of N1-N3 and SQ1-SQ3, session A"
+ },
+ "hold_on_A_length_mean": {
+  "value": 157.205,
+  "unit": "mm",
+  "n": 6,
+  "selection": "first leg of N1-N3 and SQ1-SQ3, session A"
+ },
+ "hold_on_A_length_sd": {
+  "value": 9.529,
+  "unit": "mm",
+  "n": 6,
+  "selection": "first leg of N1-N3 and SQ1-SQ3, session A"
+ },
+ "hold_on_BC_heading_error_mean_abs": {
+  "value": 8.305,
+  "unit": "deg",
+  "n": 5,
+  "selection": "first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+ },
+ "hold_on_BC_heading_error_max_abs": {
+  "value": 13.506,
+  "unit": "deg",
+  "n": 5,
+  "selection": "first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+ },
+ "hold_on_BC_heading_error_mean": {
+  "value": 8.305,
+  "unit": "deg",
+  "n": 5,
+  "selection": "first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+ },
+ "hold_on_BC_heading_error_sd": {
+  "value": 4.635,
+  "unit": "deg",
+  "n": 5,
+  "selection": "first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+ },
+ "hold_on_BC_sideways_mean_abs": {
+  "value": 10.123,
+  "unit": "mm",
+  "n": 5,
+  "selection": "first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+ },
+ "hold_on_BC_length_mean": {
+  "value": 140.495,
+  "unit": "mm",
+  "n": 5,
+  "selection": "first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+ },
+ "hold_on_BC_length_sd": {
+  "value": 16.786,
+  "unit": "mm",
+  "n": 5,
+  "selection": "first leg of X2, X3, SQ4, NS1, NS2, sessions B and C"
+ },
+ "legs_total": {
+  "value": 39.0,
+  "unit": "legs",
+  "n": 39,
+  "selection": "all straight legs, finished or not"
+ },
+ "legs_wheel_flag": {
+  "value": 9.0,
+  "unit": "legs",
+  "n": 39,
+  "selection": "one wheel >= 130 ms late, below 60 % of the median speed per duty, or not driving (video-estimated)"
+ },
+ "legs_flag_swing_mean": {
+  "value": 20.493,
+  "unit": "deg",
+  "n": 9,
+  "selection": "flagged legs"
+ },
+ "legs_flag_free_hold_on_swing_mean": {
+  "value": 5.069,
+  "unit": "deg",
+  "n": 27,
+  "selection": "legs without flag, heading hold on"
+ },
+ "legs_flag_free_all_swing_mean": {
+  "value": 5.522,
+  "unit": "deg",
+  "n": 30,
+  "selection": "legs without flag, heading hold on or off"
+ },
+ "start_end_gap_SQ1": {
+  "value": 19.585,
+  "unit": "mm",
+  "n": 1,
+  "selection": "square"
+ },
+ "start_end_gap_SQ2": {
+  "value": 31.023,
+  "unit": "mm",
+  "n": 1,
+  "selection": "square"
+ },
+ "start_end_gap_SQ3": {
+  "value": 41.86,
+  "unit": "mm",
+  "n": 1,
+  "selection": "square"
+ },
+ "end_offset_N1": {
+  "value": 45.101,
+  "unit": "mm",
+  "n": 1,
+  "selection": "letter N (135 deg turns)"
+ },
+ "end_offset_N2": {
+  "value": 23.544,
+  "unit": "mm",
+  "n": 1,
+  "selection": "letter N (135 deg turns)"
+ },
+ "end_offset_N3": {
+  "value": 33.708,
+  "unit": "mm",
+  "n": 1,
+  "selection": "letter N (135 deg turns)"
+ },
+ "start_end_gap_SQ4": {
+  "value": 63.906,
+  "unit": "mm",
+  "n": 1,
+  "selection": "square"
+ },
+ "end_offset_NS1": {
+  "value": 37.049,
+  "unit": "mm",
+  "n": 1,
+  "selection": "letter N (90 + 45 deg turns)"
+ },
+ "end_offset_NS2": {
+  "value": 66.115,
+  "unit": "mm",
+  "n": 1,
+  "selection": "letter N (90 + 45 deg turns)"
+ },
+ "cal4_turn_error_ok_mean_abs": {
+  "value": 0.748,
+  "unit": "deg",
+  "n": 7,
+  "selection": "CAL4 camera check, trials marked OK"
+ },
+ "cal4_turn_error_ok_max_abs": {
+  "value": 1.58,
+  "unit": "deg",
+  "n": 7,
+  "selection": "CAL4 camera check, trials marked OK"
+ },
+ "cal4_turn_error_ok_mean": {
+  "value": -0.616,
+  "unit": "deg",
+  "n": 7,
+  "selection": "CAL4 camera check, trials marked OK"
+ },
+ "cal4_turn_error_ok_sd": {
+  "value": 0.737,
+  "unit": "deg",
+  "n": 7,
+  "selection": "CAL4 camera check, trials marked OK"
+ },
+ "cal4_turn_error_all_mean_abs": {
+  "value": 1.029,
+  "unit": "deg",
+  "n": 8,
+  "selection": "CAL4 camera check, all trials (R1-1 has an end frame before standstill)"
+ },
+ "cal4_turn_error_all_max_abs": {
+  "value": 2.997,
+  "unit": "deg",
+  "n": 8,
+  "selection": "CAL4 camera check, all trials (R1-1 has an end frame before standstill)"
+ },
+ "cal4_turn_error_all_mean": {
+  "value": -0.914,
+  "unit": "deg",
+  "n": 8,
+  "selection": "CAL4 camera check, all trials (R1-1 has an end frame before standstill)"
+ },
+ "cal4_turn_error_all_sd": {
+  "value": 1.084,
+  "unit": "deg",
+  "n": 8,
+  "selection": "CAL4 camera check, all trials (R1-1 has an end frame before standstill)"
+ },
+ "baseline_overshoot_imu_mean_abs": {
+  "value": 52.4,
+  "unit": "deg",
+  "n": 15,
+  "selection": "2026-12-25, no early switch-off, no correction; IMU reading, not camera"
+ },
+ "baseline_overshoot_imu_max_abs": {
+  "value": 62.8,
+  "unit": "deg",
+  "n": 15,
+  "selection": "2026-12-25, no early switch-off, no correction; IMU reading, not camera"
+ },
+ "baseline_overshoot_imu_mean": {
+  "value": 52.4,
+  "unit": "deg",
+  "n": 15,
+  "selection": "2026-12-25, no early switch-off, no correction; IMU reading, not camera"
+ },
+ "baseline_overshoot_imu_sd": {
+  "value": 5.477,
+  "unit": "deg",
+  "n": 15,
+  "selection": "2026-12-25, no early switch-off, no correction; IMU reading, not camera"
+ }
+}

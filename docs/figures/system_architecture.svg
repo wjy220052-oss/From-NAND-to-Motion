@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1450" width="1920" height="1450"><defs><marker id="a00875f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00875f"/></marker><marker id="a257de0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker><marker id="a7a4fc9" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a4fc9"/></marker><marker id="ab86e00" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b86e00"/></marker><marker id="ac62f3b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62f3b"/></marker><marker id="ad9561a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9561a"/></marker></defs>
+<title>From NAND to Motion: system architecture</title><desc>Compile chain, FPGA computer, serial link, robot controller, motors and gyro feedback</desc>
+<rect width="1920" height="1450" fill="#ffffff"/>
+<text x="60" y="72" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="44" font-weight="600" fill="#191919" text-anchor="start" >System architecture</text>
+<text x="60" y="108" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="22" font-weight="400" fill="#5d6673" text-anchor="start" >One program from source text to wheel motion, and the feedback that closes the loop</text>
+<rect x="1130" y="43" width="30" height="16" rx="3" fill="#b86e00"/>
+<text x="1172" y="58" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="400" fill="#191919" text-anchor="start" >Compile time</text>
+<rect x="1380" y="43" width="30" height="16" rx="3" fill="#257de0"/>
+<text x="1422" y="58" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="400" fill="#191919" text-anchor="start" >Inside the FPGA</text>
+<rect x="1630" y="43" width="30" height="16" rx="3" fill="#7a4fc9"/>
+<text x="1672" y="58" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="400" fill="#191919" text-anchor="start" >Serial link</text>
+<rect x="1130" y="79" width="30" height="16" rx="3" fill="#00875f"/>
+<text x="1172" y="94" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="400" fill="#191919" text-anchor="start" >Sensor feedback</text>
+<rect x="1380" y="79" width="30" height="16" rx="3" fill="#d9561a"/>
+<text x="1422" y="94" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="400" fill="#191919" text-anchor="start" >Motor drive</text>
+<rect x="1630" y="79" width="30" height="16" rx="3" fill="#c62f3b"/>
+<text x="1672" y="94" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="400" fill="#191919" text-anchor="start" >Independent safety</text>
+<rect x="60" y="140" width="1800" height="290" rx="16" fill="#f6f8fa" stroke="#b86e00" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="84" y="174" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="22" font-weight="600" fill="#b86e00" text-anchor="start" >1  On the PC, before the run</text>
+<text x="1836" y="174" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="400" fill="#5d6673" text-anchor="end" >own tool chain; Vivado is a tool of AMD</text>
+<g id="Motion_Language">
+<rect x="90" y="200" width="260" height="122" rx="10" fill="#ffffff" stroke="#b86e00" stroke-width="2.5"/>
+<text x="220.0" y="247.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Motion Language</text>
+<text x="220.0" y="269.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >final_demo.mo</text>
+<text x="220.0" y="290.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >+ motion library</text>
+</g>
+<g id="motionc">
+<rect x="386" y="200" width="260" height="122" rx="10" fill="#ffffff" stroke="#b86e00" stroke-width="2.5"/>
+<text x="516.0" y="247.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >motionc</text>
+<text x="516.0" y="269.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >compiler</text>
+<text x="516.0" y="290.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >syntax, types, VM code</text>
+</g>
+<path d="M350 261 L382 261" fill="none" stroke="#b86e00" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab86e00)"/>
+<g id="VM_translator">
+<rect x="682" y="200" width="260" height="122" rx="10" fill="#ffffff" stroke="#b86e00" stroke-width="2.5"/>
+<text x="812.0" y="247.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >VM translator</text>
+<text x="812.0" y="269.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >VM commands</text>
+<text x="812.0" y="290.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >to Hack assembly</text>
+</g>
+<path d="M646 261 L678 261" fill="none" stroke="#b86e00" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab86e00)"/>
+<g id="Optimiser,_assembler">
+<rect x="978" y="200" width="260" height="122" rx="10" fill="#ffffff" stroke="#b86e00" stroke-width="2.5"/>
+<text x="1108.0" y="247.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Optimiser, assembler</text>
+<text x="1108.0" y="269.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >shares common code</text>
+<text x="1108.0" y="290.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >assembly to words</text>
+</g>
+<path d="M942 261 L974 261" fill="none" stroke="#b86e00" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab86e00)"/>
+<g id="Hack_machine_code">
+<rect x="1274" y="200" width="260" height="122" rx="10" fill="#ffffff" stroke="#b86e00" stroke-width="2.5"/>
+<text x="1404.0" y="247.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Hack machine code</text>
+<text x="1404.0" y="269.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >21,819 words</text>
+<text x="1404.0" y="290.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >of 16 bits</text>
+</g>
+<path d="M1238 261 L1270 261" fill="none" stroke="#b86e00" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab86e00)"/>
+<g id="Vivado">
+<rect x="1570" y="200" width="260" height="122" rx="10" fill="#ffffff" stroke="#b86e00" stroke-width="2.5"/>
+<text x="1700.0" y="247.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Vivado</text>
+<text x="1700.0" y="269.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >synthesis, routing</text>
+<text x="1700.0" y="290.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >FPGA configuration</text>
+</g>
+<path d="M1534 261 L1566 261" fill="none" stroke="#b86e00" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab86e00)"/>
+<g id="Verilog_RTL_+_XDC">
+<rect x="1200" y="350" width="300" height="66" rx="10" fill="#ffffff" stroke="#b86e00" stroke-width="2.5"/>
+<text x="1350.0" y="379.34" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="600" fill="#191919" text-anchor="middle" >Verilog RTL + XDC</text>
+<text x="1350.0" y="401.34" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >circuit, pins and clock</text>
+</g>
+<path d="M1504 383 L1626 383 L1626 326" fill="none" stroke="#b86e00" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab86e00)"/>
+<g transform="translate(0,84)">
+<rect x="60" y="400" width="1530" height="400" rx="16" fill="#f6f8fa" stroke="#257de0" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="84" y="434" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="22" font-weight="600" fill="#257de0" text-anchor="start" >2  FPGA board: EGo1, Artix-7 XC7A35T</text>
+<text x="1566" y="434" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="400" fill="#5d6673" text-anchor="end" >1,301 LUTs used; nominal 33 million instructions per second</text>
+<g id="Program_ROM">
+<rect x="1330" y="470" width="230" height="112" rx="10" fill="#ffffff" stroke="#257de0" stroke-width="2.5"/>
+<text x="1445.0" y="512.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Program ROM</text>
+<text x="1445.0" y="534.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >32K x 16 bit</text>
+<text x="1445.0" y="555.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >block RAM</text>
+</g>
+<g id="Hack_CPU">
+<rect x="940" y="456" width="300" height="140" rx="10" fill="#ffffff" stroke="#257de0" stroke-width="2.5"/>
+<text x="1090.0" y="503.14" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="24" font-weight="600" fill="#191919" text-anchor="middle" >Hack CPU</text>
+<text x="1090.0" y="525.14" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >ALU, registers A and D, PC</text>
+<text x="1090.0" y="546.14" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >selects target headings</text>
+<text x="1090.0" y="567.14" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >and motor commands, every 20 ms</text>
+</g>
+<g id="Memory_map">
+<rect x="560" y="470" width="270" height="112" rx="10" fill="#ffffff" stroke="#257de0" stroke-width="2.5"/>
+<text x="695.0" y="512.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Memory map</text>
+<text x="695.0" y="534.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >one address space</text>
+<text x="695.0" y="555.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >RAM, timer, devices</text>
+</g>
+<g id="Data_RAM">
+<rect x="1330" y="650" width="230" height="112" rx="10" fill="#ffffff" stroke="#257de0" stroke-width="2.5"/>
+<text x="1445.0" y="692.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Data RAM</text>
+<text x="1445.0" y="714.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >16K x 16 bit</text>
+<text x="1445.0" y="735.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >variables, stack</text>
+</g>
+<g id="Robot_link">
+<rect x="150" y="470" width="290" height="112" rx="10" fill="#ffffff" stroke="#7a4fc9" stroke-width="2.5"/>
+<text x="295.0" y="512.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Robot link</text>
+<text x="295.0" y="534.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >frames, CRC-8</text>
+<text x="295.0" y="555.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >newest telemetry</text>
+</g>
+<g id="OLED_driver">
+<rect x="560" y="650" width="270" height="112" rx="10" fill="#ffffff" stroke="#257de0" stroke-width="2.5"/>
+<text x="695.0" y="692.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >OLED driver</text>
+<text x="695.0" y="714.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >I²C, text console</text>
+<text x="695.0" y="735.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >status and results</text>
+</g>
+<g id="Switches,_LEDs,_digits">
+<rect x="940" y="650" width="300" height="112" rx="10" fill="#ffffff" stroke="#257de0" stroke-width="2.5"/>
+<text x="1090.0" y="692.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Switches, LEDs, digits</text>
+<text x="1090.0" y="714.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >program selection</text>
+<text x="1090.0" y="735.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >step count, stop code</text>
+</g>
+<g id="OLED_display">
+<rect x="1650" y="650" width="210" height="112" rx="10" fill="#ffffff" stroke="#5d6673" stroke-width="2.5"/>
+<text x="1755.0" y="692.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >OLED display</text>
+<text x="1755.0" y="714.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >SSD1312</text>
+<text x="1755.0" y="735.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >128 x 64</text>
+</g>
+<path d="M1700 242 L1700 526 L1564 526" fill="none" stroke="#b86e00" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab86e00)"/>
+<rect x="1470.36" y="366" width="459.28000000000003" height="23" fill="#ffffff"/>
+<text x="1700.0" y="382" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="600" fill="#b86e00" text-anchor="middle" >bitstream: circuit; machine code initialises the ROM</text>
+<path d="M1326 526 L1244 526" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a257de0)"/>
+<rect x="1258.32" y="498" width="55.36" height="21" fill="#f6f8fa"/>
+<text x="1286.0" y="512" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="600" fill="#257de0" text-anchor="middle" >instr.</text>
+<path d="M936 510 L834 510" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a257de0)"/>
+<path d="M834 545 L936 545" fill="none" stroke="#00875f" stroke-width="3" stroke-linejoin="round" marker-end="url(#a00875f)"/>
+<path d="M695 586 L695 646" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a257de0)" marker-start="url(#a257de0)"/>
+<path d="M695 616 L1445 616 L1445 646" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a257de0)"/>
+<path d="M1090 616 L1090 646" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a257de0)"/>
+<path d="M556 510 L444 510" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a257de0)"/>
+<path d="M444 545 L556 545" fill="none" stroke="#00875f" stroke-width="3" stroke-linejoin="round" marker-end="url(#a00875f)"/>
+<path d="M695 766 L695 784 L1755 784 L1755 766" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a257de0)"/>
+<rect x="60" y="900" width="1330" height="220" rx="16" fill="#f6f8fa" stroke="#d9561a" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="84" y="934" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="22" font-weight="600" fill="#d9561a" text-anchor="start" ></text>
+<text x="1366" y="934" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="400" fill="#5d6673" text-anchor="end" ></text>
+<text x="244" y="934" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="22" font-weight="600" fill="#d9561a" text-anchor="start" >3  Robot controller: Romeo mini, ESP32-C3</text>
+<text x="690" y="934" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="18" font-weight="400" fill="#5d6673" text-anchor="start" >estimates the heading, drives, can stop the motors by itself</text>
+<g id="Frame_check">
+<rect x="100" y="960" width="240" height="128" rx="10" fill="#ffffff" stroke="#7a4fc9" stroke-width="2.5"/>
+<text x="220.0" y="1010.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Frame check</text>
+<text x="220.0" y="1032.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >length, type, CRC-8</text>
+<text x="220.0" y="1053.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >sequence number</text>
+</g>
+<g id="Independent_safety">
+<rect x="420" y="960" width="330" height="128" rx="10" fill="#fdf3f3" stroke="#c62f3b" stroke-width="2.5"/>
+<text x="585.0" y="1000.06" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Independent safety</text>
+<text x="585.0" y="1022.06" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >button authorises one run</text>
+<text x="585.0" y="1043.06" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >commands &lt; 0.2 s old, gyro alive</text>
+<text x="585.0" y="1064.06" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >duty and 2 s motion limits</text>
+</g>
+<g id="PWM,_direction">
+<rect x="830" y="960" width="230" height="128" rx="10" fill="#ffffff" stroke="#d9561a" stroke-width="2.5"/>
+<text x="945.0" y="1010.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >PWM, direction</text>
+<text x="945.0" y="1032.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >1 kHz, both motors</text>
+<text x="945.0" y="1053.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >relay output</text>
+</g>
+<g id="Heading_estimate">
+<rect x="1120" y="960" width="240" height="128" rx="10" fill="#ffffff" stroke="#00875f" stroke-width="2.5"/>
+<text x="1240.0" y="1010.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Heading estimate</text>
+<text x="1240.0" y="1032.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >bias calibration</text>
+<text x="1240.0" y="1053.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >integrates the rate</text>
+</g>
+<path d="M344 1024 L416 1024" fill="none" stroke="#7a4fc9" stroke-width="3" stroke-linejoin="round" marker-end="url(#a7a4fc9)"/>
+<path d="M754 1024 L826 1024" fill="none" stroke="#c62f3b" stroke-width="3" stroke-linejoin="round" marker-end="url(#ac62f3b)"/>
+<path d="M220 586 L220 956" fill="none" stroke="#7a4fc9" stroke-width="3" stroke-linejoin="round" marker-end="url(#a7a4fc9)"/>
+<text x="236" y="836" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="600" fill="#7a4fc9" text-anchor="start" >UART, 115,200 baud</text>
+<text x="236" y="858" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="600" fill="#7a4fc9" text-anchor="start" >commands, 10 bytes</text>
+<path d="M1240 956 L1240 850 L420 850 L420 586" fill="none" stroke="#00875f" stroke-width="3" stroke-linejoin="round" marker-end="url(#a00875f)"/>
+<text x="830" y="838" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="600" fill="#00875f" text-anchor="middle" >telemetry every 20 ms: heading, rate, faults (13 bytes)</text>
+<g id="Motor_driver">
+<rect x="150" y="1220" width="260" height="112" rx="10" fill="#ffffff" stroke="#d9561a" stroke-width="2.5"/>
+<text x="280.0" y="1262.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Motor driver</text>
+<text x="280.0" y="1284.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >two H-bridges</text>
+<text x="280.0" y="1305.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >on the controller board</text>
+</g>
+<g id="Relay">
+<rect x="490" y="1220" width="250" height="112" rx="10" fill="#ffffff" stroke="#d9561a" stroke-width="2.5"/>
+<text x="615.0" y="1262.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Relay</text>
+<text x="615.0" y="1284.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >contact in the line of</text>
+<text x="615.0" y="1305.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >the left motor (M2)</text>
+</g>
+<g id="Two_DC_gear_motors">
+<rect x="820" y="1220" width="250" height="112" rx="10" fill="#ffffff" stroke="#d9561a" stroke-width="2.5"/>
+<text x="945.0" y="1262.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Two DC gear motors</text>
+<text x="945.0" y="1284.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >right M1, left M2</text>
+<text x="945.0" y="1305.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >no wheel encoders</text>
+</g>
+<g id="Robot_on_the_floor">
+<rect x="1150" y="1220" width="250" height="112" rx="10" fill="#ffffff" stroke="#191919" stroke-width="2.5"/>
+<text x="1275.0" y="1262.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >Robot on the floor</text>
+<text x="1275.0" y="1284.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >turns, rolls</text>
+<text x="1275.0" y="1305.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >slips a little</text>
+</g>
+<g id="BMI160_gyro">
+<rect x="1490" y="1220" width="250" height="112" rx="10" fill="#ffffff" stroke="#00875f" stroke-width="2.5"/>
+<text x="1615.0" y="1262.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="21" font-weight="600" fill="#191919" text-anchor="middle" >BMI160 gyro</text>
+<text x="1615.0" y="1284.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >rate of turn</text>
+<text x="1615.0" y="1305.56" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >read every 10 ms</text>
+</g>
+<path d="M890 1092 L890 1142 L280 1142 L280 1216" fill="none" stroke="#d9561a" stroke-width="3" stroke-linejoin="round" marker-end="url(#ad9561a)"/>
+<text x="300" y="1164" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="15" font-weight="600" fill="#d9561a" text-anchor="start" >PWM and direction, M1 and M2</text>
+<path d="M1000 1092 L1000 1178 L615 1178 L615 1216" fill="none" stroke="#d9561a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#ad9561a)"/>
+<text x="990" y="1170" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="15" font-weight="600" fill="#d9561a" text-anchor="end" >GPIO7: relay coil (control, not motor current)</text>
+<path d="M414 1276 L486 1276" fill="none" stroke="#d9561a" stroke-width="3" stroke-linejoin="round" marker-end="url(#ad9561a)"/>
+<rect x="437.44" y="1248" width="25.12" height="21" fill="#ffffff"/>
+<text x="450.0" y="1262" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="600" fill="#d9561a" text-anchor="middle" >M2</text>
+<path d="M744 1276 L816 1276" fill="none" stroke="#d9561a" stroke-width="3" stroke-linejoin="round" marker-end="url(#ad9561a)"/>
+<rect x="767.44" y="1248" width="25.12" height="21" fill="#ffffff"/>
+<text x="780.0" y="1262" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="600" fill="#d9561a" text-anchor="middle" >M2</text>
+<path d="M280 1336 L280 1354 L945 1354 L945 1336" fill="none" stroke="#d9561a" stroke-width="3" stroke-linejoin="round" marker-end="url(#ad9561a)"/>
+<text x="612" y="1348" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="14" font-weight="600" fill="#d9561a" text-anchor="middle" >M1, right motor: direct</text>
+<path d="M1074 1276 L1146 1276" fill="none" stroke="#d9561a" stroke-width="3" stroke-linejoin="round" marker-end="url(#ad9561a)"/>
+<path d="M1404 1276 L1486 1276" fill="none" stroke="#00875f" stroke-width="3" stroke-linejoin="round" marker-end="url(#a00875f)"/>
+<path d="M1615 1216 L1615 1024 L1364 1024" fill="none" stroke="#00875f" stroke-width="3" stroke-linejoin="round" marker-end="url(#a00875f)"/>
+<rect x="1597.04" y="1104" width="35.92" height="23" fill="#ffffff"/>
+<text x="1615.0" y="1120" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="600" fill="#00875f" text-anchor="middle" >I²C</text>
+<rect x="1460" y="900" width="400" height="96" rx="10" fill="#ffffff" stroke="#5d6673" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="1660" y="934" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="19" font-weight="600" fill="#191919" text-anchor="middle" >Phone camera, Romeo Vision</text>
+<text x="1660" y="960" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >measures the path afterwards;</text>
+<text x="1660" y="981" font-family="'Segoe UI', 'Open Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6673" text-anchor="middle" >not part of the control loop</text>
+</g>
+</svg>

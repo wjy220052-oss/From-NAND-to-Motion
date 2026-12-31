@@ -1,0 +1,45 @@
+{
+ "name": "v11_motion_final_demo2",
+ "program": "final_demo2",
+ "set": [],
+ "time": "2026-12-27T00:21:01-0800",
+ "git": "3f9e04c +uncommitted changes",
+ "files": {
+  "ego1_hack.bit": "59117ba6966c1d7f7c0b8293928c3c569a248badaf335ff875e50535d7c74a86",
+  "ego1_hack_flash.mcs": "fca516cb8733fb86859df9d8b2b8a638b32f4cde5ef4fec98bfd059738e27f93",
+  "ego1_hack_flash.bin": "eee812080f9f3335b8c10e08930966b7a2230293fbd2d73cab99ba5372ebcef8"
+ },
+ "checks": {
+  "source": {
+   "ok": true,
+   "detail": "22295 words compiled now, identical to the .hack"
+  },
+  "sim": {
+   "ok": true,
+   "detail": "RESULT: ALL PASS (42 cases)"
+  },
+  "rom": {
+   "ok": true,
+   "detail": "RESULT: PASS"
+  },
+  "circuit": {
+   "ok": true,
+   "detail": "0 logic/routing/IO frames differ from v11_motion_floor_main2, 708 block-RAM content frames differ, options equal"
+  },
+  "timing": {
+   "ok": true,
+   "detail": "WNS_ns 1.296 WHS_ns 0.053, DRC findings 0"
+  },
+  "image": {
+   "ok": true,
+   "detail": "flash image == ego1_hack.bit"
+  },
+  "tests": {
+   "ok": true,
+   "detail": "test_hackpeep.py: RESULT: ALL PASS; test_flash_tool.py: RESULT: ALL PASS; test_flash_flow.py: RESULT: ALL PASS; run_host_tests.py: RESULT: PASS; check_repo_safety.py: RESULT: ALL PASS; run_rtl_closed_loop.py: RESULT: ALL PASS"
+  }
+ },
+ "hardware_tested": false,
+ "note": "offline checks only; this version has not run on the board",
+ "circuit_proven_by": "v11_motion_floor_main2"
+}

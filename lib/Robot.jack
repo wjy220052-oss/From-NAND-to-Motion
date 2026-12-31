@@ -1,0 +1,45 @@
+// GENERATED from spec/robot_link.json by tools/gen_spec.py - DO NOT EDIT
+// Robot peripheral library for Jack programs on the FPGA Hack computer.
+// Every motion decision stays in the calling Jack program; this class only
+// moves values between Jack and the memory-mapped link registers.
+class Robot {
+    // ---- commands (each call sends one frame) ----
+    function void command(int op, int m1, int m2) {
+        while (Memory.peek(24596) & 1) { }   // wait TX idle
+        do Memory.poke(24592, op);
+        do Memory.poke(24593, m1);
+        do Memory.poke(24594, m2);
+        do Memory.poke(24595, 1);
+        return;
+    }
+    function void stop() { do Robot.command(0, 0, 0); return; }
+    function void drive(int m1, int m2) { do Robot.command(1, m1, m2); return; }
+    // turn in place: speed > 0 = CCW (positive yaw), speed < 0 = CW. Wheel signs from spec.robot
+    function void turn(int speed) { do Robot.command(1, speed, -speed); return; }
+    // straight: speed > 0 = forward, < 0 = backward (open loop, no encoders). Signs from spec.robot
+    function void forward(int speed) { do Robot.command(1, speed, speed); return; }
+    function void zero() { do Robot.command(2, 0, 0); return; }
+    function void arm() { do Robot.command(3, 0, 0); return; }
+    function void clearFault() { do Robot.command(4, 0, 0); return; }
+    function int lastSeq() { return Memory.peek(24595); }
+
+    // ---- telemetry: refresh() takes an atomic snapshot of the newest frame ----
+    function void refresh() { do Memory.poke(24602, 1); return; }
+    function int status() { return Memory.peek(24596); }
+    function boolean fresh() { return (Memory.peek(24596) & 2) = 2; }
+    function boolean hasNew() { return (Memory.peek(24596) & 4) = 4; }
+    function int flags() { return Memory.peek(24597) & 255; }
+    function int fault() { return (Memory.peek(24597) & 32512) / 256; }  // bits 8..14
+    function boolean armed() { return (Memory.peek(24597) & 4) = 4; }
+    // sensor usable: link fresh, IMU valid, calibrated, no latched fault
+    function boolean ready() {
+        if (~Robot.fresh()) { return false; }
+        if (~((Memory.peek(24597) & 3) = 3)) { return false; }
+        return (Memory.peek(24597) & 32544) = 0;
+    }
+    function int yaw() { return Memory.peek(24598); }      // 0.1 degree
+    function int gz() { return Memory.peek(24599); }        // 0.1 degree/s
+    function int sample() { return Memory.peek(24600); }
+    function int ack() { return Memory.peek(24601); }
+    function int age() { return Memory.peek(24603); }       // ms
+}

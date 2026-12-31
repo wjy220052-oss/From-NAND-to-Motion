@@ -1,0 +1,98 @@
+{
+  "_comment": "SINGLE SOURCE for the Hack MMIO map and the FPGA<->Romeo link protocol. Edit here, then run: python tools/gen_spec.py. Generated: rtl/generated/ftnm_defs.vh, firmware/romeo_bridge/main/ftnm_link_defs.h, lib/Robot.jack, docs/ROBOT_LINK_SPEC.md. Python tools read this file directly.",
+  "version": "1.0",
+  "status": "v1.0 design. Derived from Romeo AGENT_HANDOFF proposal v0.1 (frames, CRC, ops, flags, faults unchanged; reference/protocol_vectors.txt still valid). Electrical/pin parameters NOT verified.",
+
+  "mmio": [
+    {"name": "KBD",          "addr": 24576, "access": "R",  "desc": "standard Hack keyboard address, always 0 (no keyboard)"},
+    {"name": "LED",          "addr": 24577, "access": "RW", "desc": "16 board LEDs, bit i = LED i; cleared by reset"},
+    {"name": "SW",           "addr": 24578, "access": "R",  "desc": "{DIP[7:0], SW[7:0]}"},
+    {"name": "SEG",          "addr": 24579, "access": "RW", "desc": "right 4 digits of the 7-segment display (hex); cleared by reset"},
+    {"name": "BTN",          "addr": 24580, "access": "R",  "desc": "bit0 S4(reset) bit1 S0 bit2 S1 bit3 S2 bit4 S3, debounced"},
+    {"name": "TICK",         "addr": 24581, "access": "R",  "desc": "free-running millisecond counter, wraps at 65536"},
+
+    {"name": "ROBOT_OP",     "addr": 24592, "access": "RW", "desc": "next command opcode (low 8 bits), see ops"},
+    {"name": "ROBOT_M1",     "addr": 24593, "access": "RW", "desc": "next command M1 signed duty"},
+    {"name": "ROBOT_M2",     "addr": 24594, "access": "RW", "desc": "next command M2 signed duty"},
+    {"name": "ROBOT_SEND",   "addr": 24595, "access": "RW", "desc": "write any value: send one command frame {OP,M1,M2} with a new sequence number (dropped + TX_OVERRUN if TX busy). Read: sequence number of the last frame sent"},
+    {"name": "ROBOT_STATUS", "addr": 24596, "access": "R",  "desc": "link status bits, see status_bits"},
+    {"name": "ROBOT_FLAGS",  "addr": 24597, "access": "R",  "desc": "snapshot: low 8 = ESP flags (flag_bits), high 8 = ESP fault code (faults)"},
+    {"name": "ROBOT_YAW",    "addr": 24598, "access": "R",  "desc": "snapshot: relative yaw, signed, 0.1 deg/LSB, CCW positive (sign to be confirmed on the real robot)"},
+    {"name": "ROBOT_GZ",     "addr": 24599, "access": "R",  "desc": "snapshot: yaw rate, signed, 0.1 deg/s per LSB"},
+    {"name": "ROBOT_SAMPLE", "addr": 24600, "access": "R",  "desc": "snapshot: ESP IMU sample sequence number (wraps)"},
+    {"name": "ROBOT_ACK",    "addr": 24601, "access": "R",  "desc": "snapshot: sequence number of the last command the ESP processed (low 8 bits)"},
+    {"name": "ROBOT_SNAP",   "addr": 24602, "access": "W",  "desc": "write any value: copy the newest valid telemetry frame into the snapshot registers atomically; clears RX_NEW, RX_ERR, TX_OVERRUN"},
+    {"name": "ROBOT_AGE",    "addr": 24603, "access": "R",  "desc": "milliseconds since the newest valid telemetry frame (saturates at 32767; 32767 also = never received)"},
+    {"name": "ROBOT_RXOK",   "addr": 24604, "access": "R",  "desc": "count of valid telemetry frames received (wraps)"},
+    {"name": "ROBOT_RXBAD",  "addr": 24605, "access": "R",  "desc": "count of rejected frames: CRC, type, UART framing or half-frame timeout (wraps)"}
+  ],
+
+  "status_bits": {
+    "TX_BUSY":    0,
+    "RX_FRESH":   1,
+    "RX_NEW":     2,
+    "RX_ERR":     3,
+    "TX_OVERRUN": 4,
+    "RX_EVER":    5
+  },
+  "status_bits_desc": {
+    "TX_BUSY": "a command frame is being transmitted",
+    "RX_FRESH": "a valid telemetry frame arrived less than rx_fresh_ms ago",
+    "RX_NEW": "a valid frame newer than the current snapshot is waiting",
+    "RX_ERR": "sticky: a frame was rejected since the last snapshot",
+    "TX_OVERRUN": "sticky: a SEND was dropped because TX was busy",
+    "RX_EVER": "at least one valid telemetry frame since reset"
+  },
+
+  "ops": {"STOP": 0, "DRIVE": 1, "ZERO": 2, "ARM": 3, "CLEAR_FAULT": 4},
+
+  "flag_bits": {
+    "IMU_VALID": 0, "CAL_OK": 1, "ARMED": 2, "MOTOR_ACTIVE": 3,
+    "RELAY_ON": 4, "FAULT_LATCHED": 5, "ACK_OK": 6, "OLED_OK": 7
+  },
+
+  "faults": {
+    "NONE": 0, "COMM_TIMEOUT": 1, "IMU_FAULT": 2, "CAL_REJECTED": 3, "MOTOR_ERROR": 4,
+    "LOCAL_STOP": 5, "MOTION_TIME_LIMIT": 6, "PROTOCOL": 7, "ANGLE_OVERFLOW": 8
+  },
+
+  "frames": {
+    "command":   {"sync": [165, 90], "type": 1,   "length": 10,
+                  "layout": "A5 5A | TYPE=01 | SEQ | OP | M1 lo hi | M2 lo hi | CRC(bytes 2..8)"},
+    "telemetry": {"sync": [90, 165], "type": 129, "length": 13,
+                  "layout": "5A A5 | TYPE=81 | ACK_SEQ | FLAGS | YAW lo hi | GZ lo hi | SAMPLE lo hi | FAULT | CRC(bytes 2..11)"}
+  },
+  "crc": {"name": "CRC-8/SMBUS", "poly": 7, "init": 0, "xorout": 0, "reflect": false, "check_123456789": 244},
+
+  "uart": {"baud": 115200, "format": "8N1", "idle": "high", "clk_hz": 100000000},
+
+  "timing_ms": {
+    "telemetry_period": 20,
+    "rx_fresh": 100,
+    "half_frame_timeout": 20,
+    "esp_command_lease": 200,
+    "esp_imu_stale": 30,
+    "esp_max_motion": 2000,
+    "esp_motion_rest": 300,
+    "esp_arm_session": 30000,
+    "imu_period": 10
+  },
+
+  "hack_sample_timeout_ms": 100,
+  "hack_stop_reasons": {
+    "NONE": 0, "TARGET_REACHED": 1, "LINK_STALE": 2, "SENSOR_INVALID": 3, "ESP_FAULT": 4,
+    "HACK_TIMEOUT": 5, "ZERO_FAILED": 6, "SAMPLE_FROZEN": 7
+  },
+  "_hack_stop_reasons_note": "Written by the Hack turn program (programs/robot/turn.asm) to its 'reason' variable and to LED[3:0]. Program-level, not part of the wire protocol.",
+
+  "limits": {"duty_max": 160, "yaw_abs_max_0p1deg": 32000},
+
+  "robot": {
+    "turn_ccw_m1_sign": 1,
+    "turn_ccw_m2_sign": -1,
+    "forward_m1_sign": 1,
+    "forward_m2_sign": 1,
+    "_forward_note": "Forward = both duties positive. H05 wheel-lifted test E-20261219-11 (2026-12-19): both wheels turn the same way for positive duty; that direction DEFINES the robot front.",
+    "_turn_note": "H05 E-20261219-11: M1 = RIGHT wheel, M2 = LEFT wheel. CCW seen from above (positive yaw, BMI160 sign confirmed in H02 E-02) = right wheel forward, left wheel backward = M1 positive, M2 negative. Corrected 2026-12-19 from the earlier assumption (M1 -, M2 +). Derived from the wheel mapping; the physical CCW direction of stage 5 still has to be observed once (H05b)."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_comment": "V1.1 OLED text console MMIO (write-only). Implemented by rtl/v11/oled_console.v (snoops Hack data writes), modelled by motion/oled_text.py, used by motion/std/Out.mo and motionc print(). Reads of these addresses return 0 (hack_memory unmapped range, unchanged).",
+  "version": "1.1",
+  "rows": 8,
+  "cols": 21,
+  "mmio": [
+    {"name": "OLED_POS",    "addr": 24608, "access": "W", "desc": "cursor = row*32 + col (row bits 7..5, col bits 4..0); col >= 21 clips"},
+    {"name": "OLED_CHR",    "addr": 24609, "access": "W", "desc": "write one 7-bit character at the cursor and advance; 10 = new line (row+1 mod 8, col 0); chars past col 20 are dropped"},
+    {"name": "OLED_CLEAR",  "addr": 24610, "access": "W", "desc": "any value: blank every cell, cursor (0,0)"},
+    {"name": "OLED_ROWCLR", "addr": 24611, "access": "W", "desc": "value r: blank row r & 7, cursor (r,0)"},
+    {"name": "OLED_CHR2",   "addr": 24612, "access": "W", "desc": "value lo | hi<<8: OLED_CHR(lo) then OLED_CHR(hi) if hi != 0 (motionc packs string literals this way)"}
+  ],
+  "font": "5x7, 6 px per character incl. 1 blank column; ASCII 32..95 drawn, a..z shown as A..Z, others blank (tools/gen_oled_assets.py)",
+  "bus": {"pins": {"SCL": "J5-17 / E15", "SDA": "J5-18 / E16"}, "mode": "open drain, FPGA never drives high", "speed_hz": 100000,
+          "address_7bit": "0x3C (default) or 0x3D, chosen by the OLED standalone test", "controller": "SSD1312 (module label 64x128 DOT)"},
+  "init_bytes_after_control_00": "AE D5 80 A8 3F D3 00 40 8D <CP> 20 02 <A1|A0> <C0|C8> DA 12 81 CF D9 F1 DB 40 2E A4 A6, AF after the first full frame",
+  "unverified": ["module supply range", "pull-up voltage on the module", "charge pump byte 12h vs 14h", "orientation", "column offset"]
+}

@@ -1,0 +1,237 @@
+function Out.clear 0
+push constant 24610
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return
+function Out.clearRow 0
+push constant 24611
+push argument 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return
+function Out.chr 0
+push constant 24609
+push argument 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return
+function Out.num 3
+push argument 0
+push constant 32767
+neg
+push constant 1
+sub
+eq
+not
+if-goto ENDIF2
+push constant 24612
+pop pointer 1
+push constant 13101
+pop that 0
+push constant 14130
+pop that 0
+push constant 14390
+pop that 0
+push constant 0
+return
+label ENDIF2
+push argument 0
+push constant 0
+lt
+not
+if-goto ENDIF4
+push constant 45
+call Out.chr 1
+pop temp 0
+push argument 0
+neg
+pop argument 0
+label ENDIF4
+push constant 0
+pop local 0
+push constant 10000
+pop local 1
+label WHILE5
+push local 1
+push constant 1
+gt
+not
+if-goto WEND6
+push constant 0
+pop local 2
+label WHILE7
+push argument 0
+push local 1
+lt
+not
+not
+if-goto WEND8
+push argument 0
+push local 1
+sub
+pop argument 0
+push local 2
+push constant 1
+add
+pop local 2
+goto WHILE7
+label WEND8
+push local 2
+push constant 0
+gt
+if-goto SC11
+push local 0
+goto SCEND12
+label SC11
+push constant 0
+not
+label SCEND12
+not
+if-goto ENDIF10
+push constant 48
+push local 2
+add
+call Out.chr 1
+pop temp 0
+push constant 0
+not
+pop local 0
+label ENDIF10
+push local 1
+push constant 10000
+eq
+not
+if-goto ELSE13
+push constant 1000
+pop local 1
+goto ENDIF14
+label ELSE13
+push local 1
+push constant 1000
+eq
+not
+if-goto ELSE15
+push constant 100
+pop local 1
+goto ENDIF16
+label ELSE15
+push local 1
+push constant 100
+eq
+not
+if-goto ELSE17
+push constant 10
+pop local 1
+goto ENDIF18
+label ELSE17
+push constant 1
+pop local 1
+label ENDIF18
+label ENDIF16
+label ENDIF14
+goto WHILE5
+label WEND6
+push constant 48
+push argument 0
+add
+call Out.chr 1
+pop temp 0
+push constant 0
+return
+function Out.dec1 1
+push argument 0
+push constant 0
+lt
+not
+if-goto ELSE1
+push constant 45
+call Out.chr 1
+pop temp 0
+push argument 0
+push constant 32767
+neg
+push constant 1
+sub
+eq
+not
+if-goto ENDIF4
+push constant 24612
+pop pointer 1
+push constant 12851
+pop that 0
+push constant 13879
+pop that 0
+push constant 14382
+pop that 0
+push constant 0
+return
+label ENDIF4
+push argument 0
+neg
+pop argument 0
+goto ENDIF2
+label ELSE1
+push constant 43
+call Out.chr 1
+pop temp 0
+label ENDIF2
+push constant 0
+pop local 0
+label WHILE5
+push argument 0
+push constant 10
+lt
+not
+not
+if-goto WEND6
+push argument 0
+push constant 10
+sub
+pop argument 0
+push local 0
+push constant 1
+add
+pop local 0
+goto WHILE5
+label WEND6
+push local 0
+call Out.num 1
+pop temp 0
+push constant 46
+call Out.chr 1
+pop temp 0
+push constant 48
+push argument 0
+add
+call Out.chr 1
+pop temp 0
+push constant 0
+return
+function Out.spaces 0
+label WHILE1
+push argument 0
+push constant 0
+gt
+not
+if-goto WEND2
+push constant 32
+call Out.chr 1
+pop temp 0
+push argument 0
+push constant 1
+sub
+pop argument 0
+goto WHILE1
+label WEND2
+push constant 0
+return
